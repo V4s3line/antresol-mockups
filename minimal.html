@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Минимализм: шесть вариантов</title>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Neucha&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #E4E1DA; color: #222; font: 500 15px/1.4 "Golos Text", system-ui, sans-serif; }
+h1 { font-size: 24px; font-weight: 800; margin: 22px 24px 4px; }
+.lead { margin: 0 24px 6px; color: #5c554c; max-width: 1100px; }
+.grid { display: grid; grid-template-columns: repeat(3, 375px); gap: 34px 34px; justify-content: center; padding: 18px 20px 50px; width: max-content; margin: 0 auto; }
+.cap { font-size: 17px; font-weight: 800; margin: 0; } .d { font-size: 13px; color: #5c554c; margin: 2px 0 12px; min-height: 56px; }
+.phone { position: relative; width: 375px; height: 667px; border-radius: 30px; overflow: hidden; box-shadow: 0 0 0 8px #1d1916, 0 20px 50px rgba(0,0,0,.22); }
+.tghead { position: absolute; top: 0; left: 0; right: 0; height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-size: 14px; font-weight: 600; opacity: .55; z-index: 3; }
+.scr { position: absolute; top: 44px; left: 0; right: 0; bottom: 56px; padding: 6px 22px 14px; display: flex; flex-direction: column; }
+.dock { position: absolute; left: 0; right: 0; bottom: 0; height: 56px; display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; text-align: center; font-size: 13px; font-weight: 600; }
+.dock .on { font-weight: 800; }
+.hand { font-family: Neucha, cursive; }
+.serif { font-family: Lora, serif; }
+.why { max-width: 1100px; margin: 0 auto 50px; padding: 0 24px; color: #4a443c; font-size: 14.5px; }
+.why b { color: #222; }
+
+/* ══ 1. Одна вещь ══ */
+.M1 { background: #F4F1EA; color: #26221E; }
+.M1 .top { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; color: #8B8479; }
+.M1 .top b { color: #26221E; font-weight: 700; }
+.M1 .obj { flex: 1; display: grid; place-items: center; }
+.M1 .k { font-size: 13px; color: #8B8479; font-weight: 600; }
+.M1 h2 { font-family: Lora, serif; font-weight: 600; font-size: 28px; line-height: 1.1; margin: 4px 0 4px; }
+.M1 .s { color: #8B8479; font-size: 14px; }
+.M1 .btn { margin-top: 16px; background: #26221E; color: #F4F1EA; text-align: center; padding: 15px; border-radius: 12px; font-weight: 700; font-size: 16px; }
+.M1 .row { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 18px; padding-top: 12px; border-top: 1px solid #DDD6C9; }
+.M1 .row div { font-size: 12.5px; color: #8B8479; } .M1 .row b { display: block; font-size: 17px; color: #26221E; font-weight: 700; }
+.M1 .dock { color: #8B8479; } .M1 .dock .on { color: #26221E; }
+
+/* ══ 2. Бирка ══ */
+.M2 { background: #E9DFCC; color: #2B2420; }
+.M2 .top { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; color: #7E7262; }
+.M2 .top b { color: #2B2420; }
+.M2 .tagwrap { position: relative; flex: 1; display: flex; justify-content: center; }
+.M2 .string { position: absolute; top: -14px; left: 50%; width: 1.5px; height: 60px; background: #9C8E78; transform: rotate(4deg); transform-origin: top; }
+.M2 .tag { position: relative; margin-top: 40px; width: 250px; height: 300px; background: #FFFCF4; transform: rotate(-3deg); box-shadow: 0 14px 28px rgba(80,60,30,.18);
+  clip-path: polygon(22% 0, 78% 0, 100% 13%, 100% 100%, 0 100%, 0 13%); padding: 70px 24px 20px; }
+.M2 .hole { position: absolute; top: 22px; left: 50%; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: #E9DFCC; box-shadow: inset 0 0 0 3px #E2C27A; }
+.M2 .tag .k { font-family: Neucha; font-size: 19px; color: #7E7262; }
+.M2 .tag .n { font-family: Neucha; font-size: 92px; line-height: .9; color: #C8452F; }
+.M2 .tag .t { font-family: Neucha; font-size: 24px; line-height: 1.05; }
+.M2 .tag .sig { position: absolute; bottom: 18px; right: 22px; font-family: Neucha; font-size: 15px; color: #7E7262; }
+.M2 .btn { align-self: center; margin-top: 8px; background: #2B2420; color: #FFFCF4; padding: 14px 44px; border-radius: 99px; font-weight: 700; font-size: 16px; }
+.M2 .row { display: flex; justify-content: space-between; margin-top: 16px; font-size: 13px; color: #7E7262; }
+.M2 .row b { color: #2B2420; }
+.M2 .dock { color: #7E7262; } .M2 .dock .on { color: #2B2420; }
+
+/* ══ 3. Контур ══ */
+.M3 { background: #FFFFFF; color: #1E1E1E; }
+.M3 .top { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; color: #9A9A9A; } .M3 .top b { color: #1E1E1E; }
+.M3 .draw { margin: 14px -6px 0; }
+.M3 .draw svg { display: block; width: 100%; }
+.M3 h2 { font-weight: 700; font-size: 25px; line-height: 1.12; margin: 14px 0 4px; letter-spacing: -.01em; }
+.M3 .s { color: #9A9A9A; font-size: 14px; }
+.M3 .btn { margin-top: auto; background: #F05A28; color: #fff; text-align: center; padding: 15px; border-radius: 10px; font-weight: 700; font-size: 16px; }
+.M3 .dock { border-top: 1px solid #EEE; color: #9A9A9A; } .M3 .dock .on { color: #1E1E1E; }
+
+/* ══ 4. Число ══ */
+.M4 { background: #FAF8F3; color: #1F1D1A; }
+.M4 .top { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; color: #8E887E; }
+.M4 .top b { color: #1F1D1A; font-weight: 700; }
+.M4 .date { display: flex; align-items: flex-end; gap: 12px; margin-top: 8px; }
+.M4 .date .n { font-family: Lora, serif; font-weight: 500; font-size: 168px; line-height: .78; letter-spacing: -.04em; }
+.M4 .date .m { font-family: Lora, serif; font-style: italic; font-size: 22px; color: #8E887E; padding-bottom: 6px; line-height: 1.15; }
+.M4 .lede { font-family: Lora, serif; font-size: 21px; line-height: 1.3; margin: 22px 0 0; }
+.M4 .go { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; color: #2F55A4; font-weight: 700; font-size: 17px; border-bottom: 2px solid #2F55A4; padding-bottom: 2px; align-self: flex-start; }
+.M4 .list { margin-top: auto; border-top: 1px solid #1F1D1A; }
+.M4 .list div { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #E4DFD4; font-size: 15px; }
+.M4 .list span { color: #8E887E; } .M4 .list .dim { opacity: .45; }
+.M4 .fact { font-family: Lora, serif; font-style: italic; font-size: 14px; color: #5E584F; margin-top: 10px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.M4 .dock { color: #8E887E; border-top: 1px solid #E4DFD4; } .M4 .dock .on { color: #1F1D1A; }
+
+/* ══ 5. Дверца ══ */
+.M5 { background: #2F4E86; color: #F5EFE2; }
+.M5 .tghead { opacity: .6; }
+.M5 .top { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; color: #B9C6E0; } .M5 .top b { color: #F5EFE2; }
+.M5 .door { position: relative; margin: 36px auto 0; width: 230px; height: 190px; background: #F5EFE2; border-radius: 4px; box-shadow: 0 24px 40px rgba(10,20,50,.35); }
+.M5 .door::before { content: ""; position: absolute; left: 50%; top: 10px; bottom: 10px; width: 6px; margin-left: -3px; background: #1E2E4F; border-radius: 3px; box-shadow: 0 0 18px 6px rgba(255,214,140,.55); }
+.M5 .door::after { content: ""; position: absolute; inset: 10px; border: 1.5px solid #DCD2BE; border-radius: 2px; pointer-events: none; }
+.M5 .knob { position: absolute; top: 50%; width: 9px; height: 9px; border-radius: 50%; background: #C9A04A; margin-top: -4px; }
+.M5 .eyes { position: absolute; left: 50%; top: 80px; margin-left: -10px; display: flex; gap: 4px; z-index: 2; background: #1E2E4F; padding: 4px 4px; border-radius: 8px; }
+.M5 .eyes i { width: 4px; height: 6px; border-radius: 50%; background: #FFF3C9; }
+.M5 .k { margin-top: 40px; text-align: center; font-size: 14px; color: #B9C6E0; }
+.M5 h2 { text-align: center; font-family: Lora, serif; font-weight: 600; font-size: 27px; line-height: 1.12; margin: 6px 0 0; }
+.M5 .btn { margin: 22px auto 0; background: #F5EFE2; color: #2F4E86; padding: 14px 50px; border-radius: 99px; font-weight: 800; font-size: 16px; }
+.M5 .row { margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; font-size: 12.5px; color: #B9C6E0; }
+.M5 .row b { display: block; font-size: 17px; color: #F5EFE2; font-weight: 700; }
+.M5 .dock { color: #B9C6E0; border-top: 1px solid rgba(255,255,255,.12); } .M5 .dock .on { color: #F5EFE2; }
+
+/* ══ 6. Ящички ══ */
+.M6 { background: #F1EEE7; color: #23211E; }
+.M6 .top { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; color: #8D877C; } .M6 .top b { color: #23211E; }
+.M6 .cab { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.M6 .dr { position: relative; height: 92px; background: #FBF9F4; border: 1px solid #DDD7CB; border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.M6 .dr .lb { border: 1px solid #B9A57A; padding: 2px 10px; font-size: 12.5px; font-weight: 600; color: #6E6658; background: #fff; }
+.M6 .dr .pull { width: 34px; height: 6px; border-radius: 3px; background: #CDBF9F; }
+.M6 .dr small { font-size: 12px; color: #8D877C; }
+.M6 .dr.dim { opacity: .5; }
+.M6 .dr.open { grid-column: 1 / -1; height: auto; align-items: stretch; padding: 16px 16px 14px; transform: translateY(6px); box-shadow: 0 14px 22px rgba(60,45,20,.14); border-color: #CFC6B5; z-index: 1; }
+.M6 .dr.open .lb { align-self: flex-start; border-color: #D2502C; color: #D2502C; }
+.M6 .dr.open h2 { margin: 8px 0 2px; font-size: 23px; line-height: 1.12; font-weight: 700; }
+.M6 .dr.open .s { font-size: 13.5px; color: #8D877C; }
+.M6 .dr.open .btn { margin-top: 14px; background: #D2502C; color: #fff; text-align: center; padding: 13px; border-radius: 8px; font-weight: 700; }
+.M6 .fact { margin-top: auto; font-size: 13.5px; line-height: 1.35; color: #5E584F; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.M6 .fact b { color: #23211E; }
+.M6 .dock { color: #8D877C; border-top: 1px solid #DDD7CB; } .M6 .dock .on { color: #23211E; }
+</style>
+</head>
+<body>
+<h1>Минимализм: шесть вариантов</h1>
+<p class="lead">Меньше рисунка, больше воздуха. В каждом варианте одна идея и один акцентный цвет, всё остальное — текст. Антресоль угадывается по одной детали, а не по целой сцене. Содержание везде одно и то же: утро, до игры.</p>
+<div class="grid" id="g">
+  <div><p class="cap">1. Одна вещь</p><p class="d">Каждый день на антресоли лежит одна вещь — сегодня это коробка с вопросами. Крупно, по центру, как фото товара. Остальное — три цифры внизу.</p><div class="phone M1" id="m1"></div></div>
+  <div><p class="cap">2. Бирка</p><p class="d">Весь экран — бумажная бирка на верёвочке, подписанная рукой Тихона. Тёплый крафт, один красный цвет для цифры.</p><div class="phone M2" id="m2"></div></div>
+  <div><p class="cap">3. Контур</p><p class="d">Антресоль нарисована одной тонкой линией на белом. Цветом залита только коробка дня. Самый «дизайнерский».</p><div class="phone M3" id="m3"></div></div>
+  <div><p class="cap">4. Число</p><p class="d">Без картинок вообще: огромная дата, одна фраза и ссылка. Разделы — строки списка. Как первая полоса хорошего журнала.</p><div class="phone M4" id="m4"></div></div>
+  <div><p class="cap">5. Дверца</p><p class="d">Закрытые дверцы антресоли на синем, из щели пробивается свет и смотрят глаза. Загадка вместо витрины: хочется открыть.</p><div class="phone M5" id="m5"></div></div>
+  <div><p class="cap">6. Ящички</p><p class="d">Аптечный шкаф с ящиками и латунными рамками для этикеток. Сегодняшний ящик выдвинут, остальные закрыты и подписаны.</p><div class="phone M6" id="m6"></div></div>
+</div>
+<div class="why"><p><b>Что общее у всех шести.</b> Нет градиентов, эмодзи и одинаковых карточек. Главное действие одно и крупное. Разделы — цифры и строки, а не картинки: картинка только у того, что сегодня важно.</p></div>
+
+<script>
+const FACT = "У осьминога три сердца и голубая кровь. Два качают кровь через жабры, третье — по всему телу.";
+const TG = `<div class="tghead"><span>✕ Закрыть</span><span>Антресоль</span><span>⋯</span></div>`;
+const DOCK = `<div class="dock"><div class="on">Главная</div><div>Рейтинг</div><div>Профиль</div></div>`;
+const put = (id, h) => document.getElementById(id).innerHTML = TG + `<div class="scr">${h}</div>` + DOCK;
+
+// 1. Одна вещь
+put("m1", `<div class="top"><b>Иван</b><span>12 дней подряд</span></div>
+  <div class="obj"><svg width="230" height="210" viewBox="0 0 230 210">
+    <ellipse cx="115" cy="192" rx="96" ry="10" fill="#E2DBCD"/>
+    <path d="M30 70l85-26 85 26v104l-85 18-85-18z" fill="#D2A26A"/>
+    <path d="M115 96v96l85-18V70z" fill="#BD8C55"/>
+    <path d="M30 70l85 26 85-26-85-26z" fill="#E0B47E"/>
+    <path d="M72 57l85 26M158 57l-85 26" stroke="#F1E3BE" stroke-width="14" opacity=".9"/>
+    <path d="M30 70l85 26v96" fill="none" stroke="#A97A45" stroke-width="1"/>
+    <g transform="translate(46 112) skewY(17)"><rect width="52" height="26" fill="#FFFBF1"/><text x="26" y="18" text-anchor="middle" font-family="Neucha" font-size="15" fill="#26221E">5.11</text></g>
+  </svg></div>
+  <div class="k">Сегодня на антресоли</div>
+  <h2>Коробка с пятью вопросами</h2>
+  <div class="s">По 15 секунд на каждый. Глеб и Степан уже открыли.</div>
+  <div class="btn">Открыть</div>
+  <div class="row"><div><b>3 из 12</b>курс</div><div><b>3-е</b>в этапе</div><div><b>34</b>находки</div></div>`);
+
+// 2. Бирка
+put("m2", `<div class="top"><b>Иван</b><span>12 дней подряд</span></div>
+  <div class="tagwrap"><span class="string"></span><div class="tag"><span class="hole"></span>
+    <div class="k">вызов дня, 5 ноября</div><div class="n">5</div><div class="t">вопросов,<br>по 15 секунд</div><div class="sig">— Т.</div></div></div>
+  <div class="btn">Открыть</div>
+  <div class="row"><span>курс <b>3/12</b></span><span>этап <b>3-е</b></span><span>находки <b>34</b></span><span>экспедиции <b>скоро</b></span></div>`);
+
+// 3. Контур
+put("m3", `<div class="top"><b>Иван</b><span>12 дней подряд</span></div>
+  <div class="draw"><svg viewBox="0 0 343 270" fill="none" stroke="#1E1E1E" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- проём и открытые дверцы -->
+    <path d="M40 20h263v220H40z"/><path d="M40 20l-30 12v196l30 12M303 20l30 12v196l-30 12"/>
+    <circle cx="20" cy="130" r="2"/><circle cx="323" cy="130" r="2"/>
+    <path d="M40 128h263"/>
+    <!-- верх: чемодан, книги, кубок -->
+    <path d="M58 72h70v56H58zM80 72v-8h26v8M70 72v56M116 72v56"/>
+    <path d="M150 106h70M146 116h76M152 128v-22M148 116v12M220 128v-22" />
+    <path d="M150 96h66v10h-66zM146 106h74v10h-74zM152 116h68v12h-68z"/>
+    <path d="M252 82h34v14a17 17 0 0 1-34 0zM265 113h8v15M258 128h22"/>
+    <!-- низ: коробка дня (залита), банки -->
+    <path d="M62 150h150v90H62z" fill="#F05A28" stroke="#F05A28"/>
+    <path d="M128 150v90" stroke="#fff" stroke-width="10" opacity=".35"/>
+    <path d="M240 172h22v68h-22zM244 164h14v8h-14zM270 186h22v54h-22zM274 178h14v8h-14z"/>
+    <!-- подписи-выноски -->
+    <g stroke="#9A9A9A" stroke-width="1"><path d="M93 64V46"/><path d="M185 90V46"/><path d="M269 76V46"/></g>
+    <g stroke="none" fill="#9A9A9A" font-family="Golos Text" font-size="12" font-weight="500" text-anchor="middle"><text x="93" y="40">экспедиции</text><text x="185" y="40">курс 3/12</text><text x="269" y="40">этап, 3-е</text><text x="266" y="152" text-anchor="middle">находки 34</text></g>
+    <text x="137" y="200" text-anchor="middle" stroke="none" fill="#fff" font-family="Golos Text" font-weight="700" font-size="16">вызов дня</text>
+  </svg>
+</div>
+  <h2>5 вопросов по 15 секунд</h2>
+  <div class="s">Глеб и Степан уже сыграли</div>
+  <p class="s" style="margin-top:22px;color:#555;line-height:1.4">${FACT}</p>
+  <div class="btn">Открыть коробку</div>`);
+
+// 4. Число
+put("m4", `<div class="top"><span>Иван</span><span><b>12</b> дней подряд</span></div>
+  <div class="date"><span class="n">5</span><span class="m">ноября,<br>среда</span></div>
+  <p class="lede">На антресоли новая коробка: пять вопросов, по пятнадцать секунд на каждый.</p>
+  <a class="go">Открыть →</a>
+  <div class="list"><div>Курс<span>урок 3 из 12</span></div><div>Рейтинг этапа<span>3-е место</span></div><div>Находки<span>34</span></div><div class="dim">Экспедиции<span>скоро</span></div></div>
+  <div class="fact">${FACT}</div>`);
+
+// 5. Дверца
+put("m5", `<div class="top"><b>Иван</b><span>12 дней подряд</span></div>
+  <div class="door"><span class="knob" style="left:96px"></span><span class="knob" style="right:96px"></span><span class="eyes"><i></i><i></i></span></div>
+  <div class="k">Тихон что-то нашёл</div>
+  <h2>5 вопросов<br>по 15 секунд</h2>
+  <div class="btn">Открыть</div>
+  <div class="row"><div><b>3/12</b>курс</div><div><b>3-е</b>в этапе</div><div><b>34</b>находки</div></div>`);
+
+// 6. Ящички
+put("m6", `<div class="top"><b>Иван</b><span>12 дней подряд</span></div>
+  <div class="cab">
+    <div class="dr open"><span class="lb">вызов дня, 5.11</span><h2>5 вопросов по 15 секунд</h2><div class="s">Глеб и Степан уже открыли</div><div class="btn">Открыть</div></div>
+    <div class="dr"><span class="lb">курс</span><small>урок 3 из 12</small><span class="pull"></span></div>
+    <div class="dr"><span class="lb">рейтинг</span><small>3-е в этапе</small><span class="pull"></span></div>
+    <div class="dr"><span class="lb">находки</span><small>34 из 120</small><span class="pull"></span></div>
+    <div class="dr dim"><span class="lb">экспедиции</span><small>скоро</small><span class="pull"></span></div>
+  </div>
+  <p class="fact"><b>Факт дня.</b> ${FACT}</p>`);
+
+const g = document.getElementById("g");
+const fit = () => { g.style.zoom = 1; g.style.zoom = Math.min(1, (innerWidth - 24) / g.scrollWidth); };
+addEventListener("resize", fit); fit();
+</script>
+</body>
+</html>
