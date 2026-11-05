@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Полка: палитры</title>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@500;600;700;800&family=Neucha&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #e9e6df; color: #2A2421; font: 600 15px/1.4 "Golos Text", system-ui, sans-serif; }
+h1 { font-size: 24px; font-weight: 800; margin: 22px 24px 4px; }
+.lead { margin: 0 24px 6px; color: #5c554c; max-width: 1100px; }
+.grid { display: grid; grid-template-columns: repeat(6, 375px); gap: 30px; justify-content: center; padding: 18px 20px 50px; width: max-content; margin: 0 auto; }
+.cap { font-size: 17px; font-weight: 800; margin: 0; } .d { font-size: 13px; color: #5c554c; margin: 2px 0 8px; min-height: 56px; }
+.sw { display: flex; gap: 4px; margin-bottom: 12px; } .sw i { width: 34px; height: 18px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+
+.phone { --wall:#E7DEC9; position: relative; width: 375px; height: 667px; border-radius: 30px; overflow: hidden; box-shadow: 0 0 0 8px #1d1916, 0 20px 50px rgba(0,0,0,.25); background-color: var(--wall); color: var(--ink); }
+.tghead { height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-size: 14px; font-weight: 700; color: var(--muted); }
+.scr { position: absolute; top: 44px; left: 0; right: 0; bottom: 64px; padding: 0 14px 10px; display: flex; flex-direction: column; gap: 10px; }
+.top { display: flex; align-items: center; gap: 10px; padding: 0 2px; }
+.ava { width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: var(--door); display: grid; place-items: center; font-weight: 800; }
+.nick { flex: 1; font-weight: 800; font-size: 17px; }
+.streak { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 14px; background: var(--door); padding: 4px 10px 4px 8px; border-radius: 99px; box-shadow: 0 1px 0 var(--edge); }
+.streak svg { width: 14px; height: 17px; }
+.ant { position: relative; border-radius: 6px; background: var(--door); padding: 4px; box-shadow: 0 2px 0 var(--edge), 0 10px 24px rgba(60,40,20,.12); }
+.ant .well { border-radius: 3px; height: 256px; overflow: hidden; }
+.ant svg { display: block; height: 100%; width: 100%; }
+body.bleed .ant { margin: 0 -14px; padding: 0; border-radius: 0; box-shadow: 0 1px 0 var(--edge); }
+body.bleed .ant .well { border-radius: 0; height: 262px; }
+.mode { margin: 6px 24px 0; display: flex; gap: 6px; }
+.mode button { font: 700 13px "Golos Text"; border: 0; padding: 7px 12px; border-radius: 99px; background: #fff; color: #2A2421; cursor: pointer; }
+.mode button.on { background: #2A2421; color: #fff; }
+.ant .sign { position: absolute; left: 50%; top: -1px; transform: translate(-50%, -50%); background: var(--ink); color: var(--door); font-weight: 800; font-size: 12px; padding: 3px 12px; border-radius: 99px; white-space: nowrap; }
+.today { display: flex; align-items: center; gap: 12px; background: var(--card); border-radius: 6px; padding: 10px 12px; box-shadow: 0 2px 0 var(--edge); }
+.today .t { flex: 1; min-width: 0; } .today .k { font-size: 12px; font-weight: 700; color: var(--muted); }
+.today b { display: block; font-size: 17px; font-weight: 800; line-height: 1.15; } .today .s { font-size: 12.5px; color: var(--muted); }
+.btn { background: var(--accent); color: var(--onaccent, #fff); font-weight: 800; font-size: 15px; padding: 11px 16px; border-radius: 8px; white-space: nowrap; box-shadow: inset 0 -2px 0 rgba(0,0,0,.18); }
+.bottom { display: grid; grid-template-columns: 1fr 112px; gap: 10px; flex: 1 1 auto; min-height: 0; }
+.note { position: relative; background: var(--paper); padding: 12px 12px 10px; transform: rotate(-1.2deg); box-shadow: 0 6px 12px rgba(60,40,20,.12); font-family: Neucha, cursive; font-size: 17px; line-height: 1.15; display: flex; flex-direction: column; }
+.note::before { content: ""; position: absolute; top: -7px; left: 50%; width: 46px; height: 14px; margin-left: -23px; background: var(--tape); opacity: .9; transform: rotate(3deg); }
+.note p { margin: 0; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.note .by { margin-top: auto; font-family: "Golos Text"; font-size: 11.5px; font-weight: 700; color: var(--muted); padding-top: 4px; }
+.cal { background: #fff; border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 6px 12px rgba(60,40,20,.12); }
+.cal .rings { height: 10px; background: var(--ink); display: flex; justify-content: space-around; align-items: center; } .cal .rings i { width: 5px; height: 5px; border-radius: 50%; background: var(--wall); }
+.cal .head { background: var(--calhead, var(--accent)); color: #fff; text-align: center; font-weight: 800; font-size: 12px; padding: 3px 0; }
+.cal .num { text-align: center; font-weight: 800; font-size: 40px; line-height: 1; margin-top: 4px; color: #2A2421; }
+.cal .lbl { text-align: center; font-size: 11px; color: #7c7166; font-weight: 700; }
+.cal .wk { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; padding: 6px 6px 7px; margin-top: auto; }
+.cal .wk i { height: 14px; border-radius: 2px; background: #ebe7df; } .cal .wk i.ok { background: var(--ok); } .cal .wk i.now { background: none; border: 1.5px dashed var(--accent); }
+.dock { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; background: var(--door); border-top: 1px solid var(--edge); display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; align-items: center; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.dock > div { display: flex; flex-direction: column; align-items: center; gap: 2px; } .dock .on { color: var(--ink); } .dock svg { width: 24px; height: 24px; }
+.why { max-width: 1100px; margin: 0 auto 40px; padding: 0 24px; color: #4a443c; font-size: 14.5px; }
+.why b { color: #2A2421; }
+</style>
+</head>
+<body>
+<h1>Полка: палитры</h1>
+<p class="lead">Раскладка та же, меняется только цвет. Почему первый вариант выглядит депрессивно: почти чёрная ниша занимает треть экрана, стена серо-бежевая, все цвета коричневые и приглушённые, тёплому не с чем контрастировать. Что меняю: светлая или цветная ниша вместо чёрной дыры, чище белые, один холодный цвет в пару к тёплому. Яркость не поднимаю.</p>
+<div class="mode"><button class="on" data-m="bleed">Без рамки, на всю ширину</button><button data-m="frame">Тонкая рамка</button></div>
+<div class="grid" id="g"></div>
+<div class="why">
+  <p><b>Как смотреть.</b> Лучше смотреть с телефона: так видно, как цвет читается в маленьком экране. Сейчас выбираем направление, не точные оттенки.</p>
+</div>
+
+<script>
+const P = [
+  { name: "0. Как было", d: "Для сравнения: чёрная ниша, серо-бежевая стена, всё в коричневом.",
+    wall:"#E7DEC9", door:"#F2EADB", edge:"#D9CDB3", card:"#fff9ee", paper:"#FFFDF5", tape:"#EBDDB0", ink:"#2A2421", muted:"#7c7166", accent:"#E2582B", ok:"#4E8A4A",
+    well:"#231C18", glow:"#FFD9A0", glowA:.55, wood:"#8A6141", woodL:"#7A5236", tagBg:"#2A2421", tagFg:"#F2EADB", kraft:"#C6935A", kraftD:"#A87843", kraftT:"#B88449", lit:false },
+  { name: "1. Солнечный чердак", d: "Антресоль открыта днём: внутри светлое дерево и солнце. Тепло без мрака, акцент прежний.",
+    wall:"#F5EFE3", door:"#FFFBF3", edge:"#E6DAC3", card:"#FFFFFF", paper:"#FFFFFF", tape:"#F1E3B8", ink:"#2B2622", muted:"#8A7F72", accent:"#E2582B", ok:"#3F8F5A",
+    well:"#EBCB97", well2:"#F6E2BC", glow:"#FFF6DA", glowA:.9, wood:"#B07A47", woodL:"#9C6A3C", tagBg:"#2B2622", tagFg:"#FFF6E6", kraft:"#D7A066", kraftD:"#B5834C", kraftT:"#C58F55", lit:true },
+  { name: "2. Ситец", d: "Белая стена, ниша глубокого кобальта, как бабушкин сервиз. Холодный фон, тёплые вещи на нём «горят».",
+    wall:"#EEF1F6", door:"#FFFFFF", edge:"#D7DDE8", card:"#FFFFFF", paper:"#FFFFFF", tape:"#F1E3B8", ink:"#1F2A44", muted:"#6B7487", accent:"#E0483A", ok:"#2E8B6E", calhead:"#2F55A4",
+    well:"#2F4E86", well2:"#3D63A3", glow:"#FFE7B0", glowA:.45, wood:"#C98F55", woodL:"#B37C46", tagBg:"#FFFFFF", tagFg:"#1F2A44", kraft:"#D7A066", kraftD:"#B5834C", kraftT:"#C58F55", lit:false },
+  { name: "3. Мята и абрикос", d: "Бледная мята снаружи, глубокая бутылочная зелень внутри. Кнопка абрикосовая, спокойнее красного.",
+    wall:"#E3EFE8", door:"#F7FBF8", edge:"#CFE0D6", card:"#FFFFFF", paper:"#FFFFF8", tape:"#F3E2B6", ink:"#1F2E2A", muted:"#667A72", accent:"#EE7D3E", ok:"#3E8E5E", calhead:"#2F6B57",
+    well:"#2E5A4E", well2:"#3B6E60", glow:"#FFE3A8", glowA:.5, wood:"#B9824C", woodL:"#A06F40", tagBg:"#F7FBF8", tagFg:"#1F2E2A", kraft:"#D9A469", kraftD:"#B5834C", kraftT:"#C8935A", lit:false },
+  { name: "4. Слива", d: "Тёплый персиковый снаружи, сливовый внутри. Самая «уютная вечерняя», но не чёрная.",
+    wall:"#F8EADF", door:"#FFF8F2", edge:"#EBD5C4", card:"#FFFFFF", paper:"#FFFDF8", tape:"#F1DDB0", ink:"#2E1F2B", muted:"#86707D", accent:"#E8603A", ok:"#4E9A6A", calhead:"#5B3557",
+    well:"#4B2E48", well2:"#5E3B5A", glow:"#FFD9A0", glowA:.5, wood:"#B57C4B", woodL:"#9A673C", tagBg:"#FFF8F2", tagFg:"#2E1F2B", kraft:"#D7A066", kraftD:"#B5834C", kraftT:"#C58F55", lit:false },
+  { name: "5. Пломбир", d: "Почти белая, кремовая ниша и синяя кнопка. Самый лёгкий и «чистый», ближе к обычному приложению.",
+    wall:"#FAF7F0", door:"#FFFFFF", edge:"#ECE5D7", card:"#FFFFFF", paper:"#FFFDF6", tape:"#F1E3B8", ink:"#22252B", muted:"#7E7B74", accent:"#2F6FD6", ok:"#2E9A6A", calhead:"#E2582B",
+    well:"#F1E3C9", well2:"#F8EEDB", glow:"#FFFFFF", glowA:.8, wood:"#C79A6B", woodL:"#B3875B", tagBg:"#22252B", tagFg:"#FFFFFF", kraft:"#D9A469", kraftD:"#BB8A53", kraftT:"#C9955D", lit:true },
+];
+
+const flame = `<svg viewBox="0 0 20 24"><path d="M10 1c1 4 7 7 7 13a7 7 0 0 1-14 0c0-3 1.6-5 3.4-6.6.2 2.4 1 4 2.6 4.4C8 8 8.6 4.6 10 1z" fill="#E2582B"/><path d="M10 13c1.6 1.6 3 2.8 3 5a3 3 0 0 1-6 0c0-1.7 1.4-2.8 3-5z" fill="#F2B632"/></svg>`;
+const ic = {
+  shelf: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 12h18M7 8.5h4M13 16h4"/></svg>`,
+  cup: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a3 3 0 0 0 3 4M17 6h2.5a3 3 0 0 1-3 4M12 14v4M8.5 20h7"/></svg>`,
+  user: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/></svg>`,
+};
+
+function inside(p, i) {
+  const id = s => s + i;
+  const tag = (x, y, txt) => { const w = txt.length * 6.6 + 12; return `<g transform="translate(${x} ${y})"><rect width="${w}" height="17" rx="8.5" fill="${p.tagBg}"/><text x="${w / 2}" y="12.4" text-anchor="middle" font-family="Golos Text" font-weight="700" font-size="10.5" fill="${p.tagFg}">${txt}</text></g>`; };
+  const label = (x, y, w, txt) => `<g transform="translate(${x} ${y}) rotate(-2)"><rect width="${w}" height="20" fill="#F6ECCB"/><text x="${w / 2}" y="15" text-anchor="middle" font-family="Neucha" font-size="16" fill="#2A2421">${txt}</text></g>`;
+  const bg = p.well2 ? `<linearGradient id="${id("bg")}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.well2}"/><stop offset="1" stop-color="${p.well}"/></linearGradient>` : "";
+  return `<svg viewBox="0 0 360 262" preserveAspectRatio="xMidYMid slice"><defs>${bg}
+    <radialGradient id="${id("gl")}" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="${p.glow}" stop-opacity="${p.glowA}"/><stop offset=".55" stop-color="${p.glow}" stop-opacity=".12"/><stop offset="1" stop-color="${p.glow}" stop-opacity="0"/></radialGradient>
+    <pattern id="${id("wd")}" width="60" height="8" patternUnits="userSpaceOnUse"><rect width="60" height="8" fill="${p.wood}"/><path d="M0 3h22M30 5h26" stroke="${p.woodL}" stroke-width="1"/></pattern></defs>
+  <rect width="360" height="262" fill="${p.well2 ? `url(#${id("bg")})` : p.well}"/>
+  <rect width="360" height="262" fill="url(#${id("gl")})"/>
+  <rect y="126" width="360" height="8" fill="url(#${id("wd")})"/><rect y="134" width="360" height="4" fill="#000" opacity="${p.lit ? .12 : .3}"/>
+  <g transform="translate(33 0) scale(.9)">
+  ${p.lit ? `<path d="M40 0l60 0-40 140h-60z" fill="#fff" opacity=".18"/><path d="M120 0h30l-30 140h-30z" fill="#fff" opacity=".14"/>` : ""}
+  <line x1="163" y1="0" x2="163" y2="14" stroke="#111" stroke-width="1.5"/><circle cx="163" cy="19" r="6" fill="#FFE9B8"/><circle cx="163" cy="19" r="12" fill="#FFE9B8" opacity=".3"/>
+  <g transform="translate(-6 62)"><rect x="34" y="-10" width="40" height="12" rx="5" fill="none" stroke="#3B2617" stroke-width="5"/>
+    <rect width="112" height="76" rx="7" fill="#8A522C"/><rect x="16" width="7" height="76" fill="#62391F"/><rect x="89" width="7" height="76" fill="#62391F"/>
+    <circle cx="46" cy="30" r="14" fill="#EFCB6E"/><text x="46" y="34" text-anchor="middle" font-family="Golos Text" font-weight="800" font-size="9" fill="#5C3620">ПЕРУ</text>
+    <rect x="62" y="40" width="26" height="18" rx="2" fill="#5FB0A6" transform="rotate(-8 75 49)"/><rect x="28" y="50" width="22" height="14" rx="2" fill="#E0664F" transform="rotate(6 39 57)"/></g>
+  ${tag(4, 120, "Экспедиции, скоро")}
+  <g transform="translate(140 84)"><rect x="4" width="86" height="12" rx="1.5" fill="#3E73A0"/><rect y="12" width="92" height="13" rx="1.5" fill="#C24E3F"/>
+    <rect x="6" y="25" width="84" height="12" rx="1.5" fill="#E0B145"/><rect x="2" y="37" width="90" height="14" rx="1.5" fill="#4E8A5C"/>
+    <path d="M12 3h40M10 16h30M16 28h46M12 41h36" stroke="rgba(255,255,255,.45)" stroke-width="1.5"/></g>
+  ${tag(166, 120, "Курс")}
+  <g transform="translate(268 58)"><path d="M14 6h38v18a19 19 0 0 1-38 0z" fill="#D6AC4C"/><path d="M14 10H5a9 9 0 0 0 11 12M52 10h9a9 9 0 0 1-11 12" fill="none" stroke="#D6AC4C" stroke-width="4"/>
+    <rect x="29" y="42" width="8" height="14" fill="#B08B33"/><rect x="18" y="56" width="30" height="10" rx="2" fill="#5C3620"/><path d="M20 10v12" stroke="#F6E2A0" stroke-width="3" stroke-linecap="round"/>
+    <text x="33" y="31" text-anchor="middle" font-family="Golos Text" font-weight="800" font-size="13" fill="#6b4f17">3</text></g>
+  ${tag(244, 120, "Рейтинг, 3-е")}
+  
+  <!-- щель-тень за коробкой, в ней глаза жителя -->
+  <ellipse cx="236" cy="190" rx="28" ry="16" fill="#1a1412" opacity="${p.lit ? .55 : .35}"/>
+  <g><ellipse cx="226" cy="188" rx="5" ry="6.5" fill="#FFF3C9"/><ellipse cx="243" cy="188" rx="5" ry="6.5" fill="#FFF3C9"/>
+    <circle cx="227.5" cy="189.5" r="2.4" fill="#231C18"/><circle cx="244.5" cy="189.5" r="2.4" fill="#231C18"/>
+    <animate attributeName="opacity" values="1;1;0;1;1" keyTimes="0;.92;.95;.98;1" dur="4s" repeatCount="indefinite"/></g>
+  <g transform="translate(266 196)"><rect y="10" width="30" height="58" rx="5" fill="#A9D3C8" opacity=".75"/><rect x="2" y="2" width="26" height="10" rx="2" fill="#8A6141"/>
+    <circle cx="15" cy="44" r="8" fill="#E2582B" opacity=".9"/><rect x="36" y="22" width="30" height="46" rx="5" fill="#D3E2AE" opacity=".75"/><rect x="38" y="14" width="26" height="10" rx="2" fill="#C24E3F"/>
+    <path d="M44 54c4-10 10-10 14 0" stroke="#4E7A55" stroke-width="3" fill="none"/><path d="M5 18v40" stroke="#fff" stroke-opacity=".5" stroke-width="2.5" stroke-linecap="round"/></g>
+  ${tag(250, 266, "Находки, 34")}
+  <g transform="translate(6 166)"><rect width="196" height="124" fill="${p.kraft}"/><rect width="196" height="124" fill="none" stroke="${p.kraftD}" stroke-width="2"/>
+    <path d="M0 0h196v22H0z" fill="${p.kraftT}"/><rect x="86" width="24" height="124" fill="#F1E3B8" opacity=".7"/>
+    ${label(40, 52, 116, "вызов дня, 5.11")}
+    <text x="98" y="104" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="17" fill="#5C3620">не открывать до утра</text></g>
+  </g>
+  <rect y="255" width="360" height="7" fill="url(#${id("wd")})"/></svg>`;
+}
+
+const screen = (p, i) => `<div class="tghead"><span>✕ Закрыть</span><span>Антресоль</span><span>⋯</span></div><div class="scr">
+  <div class="top"><div class="ava">И</div><div class="nick">Иван</div><div class="streak">${flame}12 дней</div></div>
+  <div class="ant"><span class="sign">антресоль Ивана</span><div class="well">${inside(p, i)}</div></div>
+  <div class="today"><div class="t"><div class="k">Вызов дня, 5 ноября</div><b>5 вопросов по 15 секунд</b><div class="s">Глеб и Степан уже достали</div></div><span class="btn">Достать</span></div>
+  <div class="bottom"><div class="note"><p>Нашёл тут: у осьминога три сердца и голубая кровь. Два качают кровь через жабры, третье — по всему телу.</p><span class="by">записка жителя, факт дня</span></div>
+    <div class="cal"><div class="rings"><i></i><i></i><i></i></div><div class="head">ноябрь</div><div class="num">12</div><div class="lbl">дней подряд</div>
+      <div class="wk"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="now"></i><i></i><i></i></div></div></div>
+</div><div class="dock"><div class="on">${ic.shelf}Антресоль</div><div>${ic.cup}Рейтинг</div><div>${ic.user}Профиль</div></div>`;
+
+const vars = p => ["wall","door","edge","card","paper","tape","ink","muted","accent","ok","calhead"].filter(k => p[k]).map(k => `--${k}:${p[k]}`).join(";");
+document.getElementById("g").innerHTML = P.map((p, i) => `<div><p class="cap">${p.name}</p><p class="d">${p.d}</p>
+  <div class="sw">${[p.wall, p.well, p.wood, p.accent, p.ok, p.ink].map(c => `<i style="background:${c}"></i>`).join("")}</div>
+  <div class="phone" style="${vars(p)}">${screen(p, i)}</div></div>`).join("");
+
+document.body.classList.add('bleed');
+document.querySelectorAll('.mode button').forEach(b => b.onclick = () => { document.querySelectorAll('.mode button').forEach(x => x.classList.toggle('on', x === b)); document.body.classList.toggle('bleed', b.dataset.m === 'bleed'); });
+const g = document.getElementById("g");
+const fit = () => { g.style.zoom = 1; g.style.zoom = Math.min(1, (innerWidth - 24) / g.scrollWidth); };
+addEventListener("resize", fit); fit();
+</script>
+</body>
+</html>

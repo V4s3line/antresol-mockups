@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Антресоль: варианты</title>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@500;600;700;800&family=Neucha&family=Caveat:wght@600;700&family=PT+Mono&family=Russo+One&display=swap" rel="stylesheet">
+<style>
+:root { --ink:#2A2421; --muted:#7c7166; --accent:#E2582B; --accent-d:#B9431D; --kraft:#C99B62; --kraft-d:#A87843; --tape:#EBDDB0; --ok:#4E8A4A; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #cfc8b9; color: var(--ink); font: 600 15px/1.4 "Golos Text", system-ui, sans-serif; }
+h1 { font-size: 24px; font-weight: 800; margin: 22px 24px 4px; }
+.lead { margin: 0 24px 6px; color: #5c554c; max-width: 980px; }
+.grid { display: grid; grid-template-columns: repeat(5, 375px); gap: 30px 30px; justify-content: center; padding: 18px 20px 50px; width: max-content; margin: 0 auto; }
+.cap { font-size: 17px; font-weight: 800; margin: 0; } .d { font-size: 13px; color: #5c554c; margin: 2px 0 12px; min-height: 56px; }
+.phone { position: relative; width: 375px; height: 667px; border-radius: 30px; overflow: hidden; box-shadow: 0 0 0 8px #1d1916, 0 20px 50px rgba(0,0,0,.3); }
+.phone iframe { border: 0; position: absolute; left: -58px; top: -174px; width: 900px; height: 900px; pointer-events: none; }
+.tghead { height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-size: 14px; font-weight: 700; color: #8b8073; position: relative; z-index: 3; }
+.scr { position: absolute; top: 44px; left: 0; right: 0; bottom: 64px; padding: 0 14px 10px; display: flex; flex-direction: column; gap: 10px; }
+.dock { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; align-items: center; font-size: 11.5px; font-weight: 700; z-index: 3; }
+.dock > div { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.dock svg { width: 24px; height: 24px; }
+.hand { font-family: Neucha, cursive; }
+.noise { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.top { display: flex; align-items: center; gap: 10px; }
+.ava { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; }
+.nick { flex: 1; font-weight: 800; font-size: 17px; }
+.streak { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 14px; }
+.streak svg { width: 14px; height: 17px; }
+.btn { display: inline-block; background: var(--accent); color: #fff; font-weight: 800; font-size: 15px; padding: 10px 18px; border-radius: 8px; box-shadow: inset 0 -2px 0 var(--accent-d); white-space: nowrap; }
+
+/* ══ V2. Коробки ══ */
+.V2 { background: #E7DFCD; }
+.V2 .ava { background: var(--ink); color: #F2EADB; }
+.V2 .streak { background: #F4EDDD; padding: 4px 10px 4px 8px; border-radius: 99px; }
+.V2 .boxes { flex: 1 1 auto; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1.55fr 1fr 1fr; gap: 8px; min-height: 0; }
+.box { position: relative; background-color: var(--kraft); border-radius: 3px; overflow: hidden; padding: 22px 10px 8px; box-shadow: 0 3px 0 var(--kraft-d), 0 8px 14px rgba(60,40,20,.14); }
+.box::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 14px; background: rgba(0,0,0,.12); border-bottom: 1px solid rgba(0,0,0,.12); }
+.box .tp { position: absolute; top: 0; bottom: 0; left: 50%; width: 22px; margin-left: -11px; background: rgba(235,221,176,.55); }
+.box .lb { position: relative; display: inline-block; background: #F4EDDD; padding: 1px 9px 2px; font-family: Neucha; font-size: 17px; transform: rotate(-2deg); box-shadow: 0 1px 2px rgba(0,0,0,.15); }
+.box .val { position: relative; display: block; font-weight: 800; font-size: 15px; margin-top: 6px; color: #3b2a1a; }
+.box .ic { position: absolute; right: 8px; bottom: 6px; width: 46px; height: 46px; opacity: .75; }
+.box.main { grid-column: 1 / -1; padding: 24px 14px 12px; display: flex; flex-direction: column; }
+.box.main .lb { font-size: 22px; align-self: flex-start; }
+.box.main h2 { position: relative; margin: 10px 0 0; font-size: 21px; line-height: 1.1; font-weight: 800; color: #2f2114; max-width: 230px; }
+.box.main .row { position: relative; margin-top: auto; display: flex; align-items: center; gap: 10px; }
+.box.main .row span { font-size: 12.5px; font-weight: 700; color: #4a3622; }
+.box.main .stamp { position: absolute; right: 12px; top: 26px; border: 2px solid #9b2f1d; color: #9b2f1d; font-family: "Russo One"; font-size: 11px; padding: 4px 6px; transform: rotate(9deg); opacity: .8; line-height: 1.1; text-align: center; }
+.box.soon { background-color: #B9A27F; } .box.soon .lb { opacity: .8; }
+.V2 .tagrow { display: flex; gap: 8px; align-items: stretch; }
+.V2 .fact { flex: 1; background: #FFFDF5; padding: 8px 10px; font-family: Neucha; font-size: 15px; line-height: 1.15; position: relative; box-shadow: 0 2px 6px rgba(60,40,20,.15); }
+.V2 .fact p { margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.V2 .dock { background: #F4EDDD; border-top: 1px solid #d9cdb3; color: var(--muted); } .V2 .dock .on { color: var(--ink); }
+
+/* ══ V3. Фонарь ══ */
+.V3 { background: #120E0B; color: #E9DCC4; }
+.V3 .tghead { color: #6d6256; }
+.V3 .scene { position: absolute; left: 0; right: 0; top: 0; height: 430px; }
+.V3 .scene svg { width: 100%; height: 100%; display: block; }
+.V3 .scr { z-index: 2; }
+.V3 .ava { background: #2a221c; color: #E9DCC4; border: 1px solid #4a3d31; }
+.V3 .streak { color: #F2B05E; }
+.V3 .lit { margin-top: auto; text-align: left; }
+.V3 .lit .k { font-size: 12px; color: #F2B05E; font-weight: 700; }
+.V3 .lit h2 { margin: 2px 0 4px; font-size: 24px; line-height: 1.1; font-weight: 800; }
+.V3 .lit .s { font-size: 13px; color: #a89a86; }
+.V3 .lit .row { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+.V3 .lit .row .hint { font-size: 12px; color: #7d7062; }
+.V3 .fact { border-top: 1px solid #2f261f; padding-top: 8px; font-size: 13.5px; color: #c9bba5; line-height: 1.32; }
+.V3 .fact b { color: #F2B05E; font-weight: 700; }
+.V3 .fact p { margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.V3 .dock { background: #0d0a08; border-top: 1px solid #2a221c; color: #6d6256; } .V3 .dock .on { color: #F2B05E; }
+
+/* ══ V4. Дверцы ══ */
+.V4 { background: #E9E1CF; }
+.V4 .doors { position: absolute; left: 10px; right: 10px; top: 88px; bottom: 74px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+.V4 .door { background: #F1E9D7; border-radius: 4px; box-shadow: inset 0 0 0 6px #E7DCC4, inset 0 0 0 7px #d6c9ad, 0 4px 10px rgba(60,40,20,.12); position: relative; }
+.V4 .door .knob { position: absolute; top: 50%; width: 10px; height: 10px; border-radius: 50%; background: #C9A04A; box-shadow: 0 1px 0 #8a6a28; }
+.V4 .door.l .knob { right: 10px; } .V4 .door.r .knob { left: 10px; }
+.V4 .top { position: absolute; left: 16px; right: 16px; top: 46px; }
+.V4 .ava { background: var(--ink); color: #F2EADB; }
+.V4 .streak { background: #F4EDDD; padding: 4px 10px 4px 8px; border-radius: 99px; }
+.V4 .stuck { position: absolute; z-index: 2; }
+.V4 .ticket { left: 22px; right: 22px; top: 108px; background: #FFF8E6; padding: 14px 14px 12px; transform: rotate(-1.5deg); box-shadow: 0 8px 16px rgba(60,40,20,.2); border-left: 6px dashed #E7D8B4; }
+.V4 .ticket .k { font-size: 12px; color: var(--muted); font-weight: 700; }
+.V4 .ticket h2 { margin: 2px 0 8px; font-size: 22px; line-height: 1.08; font-weight: 800; }
+.V4 .ticket .row { display: flex; align-items: center; gap: 10px; } .V4 .ticket .row span { font-size: 12.5px; color: var(--muted); }
+.V4 .magnet { position: absolute; width: 18px; height: 18px; border-radius: 50%; top: -8px; left: 50%; margin-left: -9px; box-shadow: 0 2px 0 rgba(0,0,0,.25); }
+.V4 .post { left: 26px; top: 268px; width: 150px; height: 100px; background: #5FA8A0; color: #fff; padding: 10px; transform: rotate(3deg); box-shadow: 0 6px 12px rgba(60,40,20,.2); }
+.V4 .post b { font-size: 16px; font-weight: 800; display: block; } .V4 .post span { font-size: 12px; opacity: .9; }
+.V4 .post .st { position: absolute; right: 8px; top: 8px; width: 30px; height: 36px; background: #F4EDDD; border: 2px dotted #5FA8A0; outline: 2px solid #F4EDDD; color: #B8473B; font-size: 9px; font-weight: 800; display: grid; place-items: center; }
+.V4 .medal { right: 30px; top: 262px; width: 108px; height: 108px; border-radius: 50%; background: #C9A04A; display: grid; place-items: center; text-align: center; box-shadow: 0 6px 12px rgba(60,40,20,.25), inset 0 0 0 6px #b28a35; transform: rotate(-6deg); }
+.V4 .medal b { display: block; font-size: 30px; line-height: 1; font-weight: 800; color: #4a3610; } .V4 .medal span { font-size: 11px; font-weight: 800; color: #4a3610; }
+.V4 .book { left: 26px; top: 388px; width: 150px; background: #3E6F8E; color: #fff; padding: 9px 10px 9px 16px; transform: rotate(-2deg); box-shadow: 0 6px 12px rgba(60,40,20,.2); border-left: 6px solid #2c5470; }
+.V4 .book b { font-size: 15px; display: block; } .V4 .book span { font-size: 12px; opacity: .85; }
+.V4 .jar { right: 28px; top: 388px; width: 112px; background: #FFFDF5; padding: 8px 10px; transform: rotate(2.5deg); box-shadow: 0 6px 12px rgba(60,40,20,.2); font-family: Neucha; font-size: 16px; text-align: center; }
+.V4 .note { left: 30px; right: 30px; top: 470px; background: #FFF59E; padding: 10px 12px; font-family: Neucha; font-size: 15.5px; line-height: 1.15; transform: rotate(-1deg); box-shadow: 0 6px 12px rgba(60,40,20,.18); }
+.V4 .note p { margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.V4 .dock { background: #F4EDDD; border-top: 1px solid #d9cdb3; color: var(--muted); } .V4 .dock .on { color: var(--ink); }
+
+/* ══ V5. Опись ══ */
+.V5 { background: #F5EFE0; font-family: "PT Mono", monospace; }
+.V5 .scr { padding: 0 0 8px; gap: 0; }
+.V5 .head { padding: 2px 16px 8px; border-bottom: 2px solid var(--ink); }
+.V5 .head .t { font-family: "Russo One"; font-size: 20px; letter-spacing: .02em; }
+.V5 .head .s { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; }
+.V5 .row { display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 8px; padding: 9px 16px; border-bottom: 1px solid #d8ceb7; background-image: linear-gradient(90deg, transparent 37px, rgba(200,80,60,.35) 37px, rgba(200,80,60,.35) 38px, transparent 38px); }
+.V5 .row .n { font-size: 12px; color: var(--muted); }
+.V5 .row b { font-family: "Golos Text"; font-weight: 800; font-size: 15px; display: block; }
+.V5 .row span.s { font-size: 12px; color: var(--muted); }
+.V5 .row .r { font-size: 13px; text-align: right; }
+.V5 .row.main { padding: 14px 16px; background-color: #FFF9EA; position: relative; }
+.V5 .row.main b { font-size: 20px; line-height: 1.1; }
+.V5 .row.main .st { position: absolute; right: 16px; top: 8px; font-family: "Russo One"; font-size: 11px; color: #b23a24; border: 2px solid #b23a24; padding: 2px 6px; transform: rotate(6deg); opacity: .85; }
+.V5 .row.main .go { margin-top: 10px; }
+.V5 .row.dim { opacity: .55; }
+.V5 .fact { margin: 10px 16px 0; font-family: Neucha; font-size: 16px; line-height: 1.15; border-left: 3px solid var(--accent); padding-left: 10px; }
+.V5 .fact p { margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.V5 .wk { display: flex; gap: 6px; padding: 10px 16px 0; font-size: 11px; color: var(--muted); align-items: center; }
+.V5 .wk i { width: 22px; height: 22px; border: 1.5px solid var(--ink); display: grid; place-items: center; font-style: normal; font-size: 13px; color: var(--ink); }
+.V5 .dock { background: #F5EFE0; border-top: 2px solid var(--ink); color: var(--muted); font-family: "Golos Text"; } .V5 .dock .on { color: var(--ink); }
+</style>
+</head>
+<body>
+<h1>Антресоль: пять прочтений</h1>
+<p class="lead">Одна идея — канал «Антресоль», разделы как вещи, которые хранятся на антресоли. Пять способов это показать. Первый — вчерашний набросок для сравнения. Везде утро до игры, одинаковое содержание.</p>
+<div class="grid" id="g">
+  <div><p class="cap">1. Полка (вчерашний)</p><p class="d">Антресоль в разрезе: полки, лампочка, предметы-разделы. Внизу записка и календарь.</p>
+    <div class="phone" style="background:#E7DEC9"><iframe src="antresol.html" scrolling="no"></iframe></div></div>
+  <div><p class="cap">2. Коробки</p><p class="d">Без сцены: экран — это стопка картонных коробок разного размера. Чем важнее раздел, тем больше коробка. Подписи маркером на скотче.</p>
+    <div class="phone V2" id="v2"></div></div>
+  <div><p class="cap">3. Фонарь</p><p class="d">Темнота антресоли, житель светит фонарём на то, что сегодня главное. Остальное угадывается силуэтами — любопытство «что там ещё».</p>
+    <div class="phone V3" id="v3"></div></div>
+  <div><p class="cap">4. Дверцы</p><p class="d">Закрытые дверцы антресоли, а на них, как на холодильнике, — билет, открытки, магниты, записки. Каждая бумажка — раздел.</p>
+    <div class="phone V4" id="v4"></div></div>
+  <div><p class="cap">5. Опись</p><p class="d">Хозяйственная опись того, что лежит на антресоли: пронумерованный список, печати, пишущая машинка. Самый «рабочий» и плотный.</p>
+    <div class="phone V5" id="v5"></div></div>
+</div>
+
+<script>
+const TG = (t = "Антресоль") => `<div class="tghead"><span>✕ Закрыть</span><span>${t}</span><span>⋯</span></div>`;
+const FACT = "У осьминога три сердца и голубая кровь: два качают кровь через жабры, третье — по всему телу.";
+const flame = `<svg viewBox="0 0 20 24"><path d="M10 1c1 4 7 7 7 13a7 7 0 0 1-14 0c0-3 1.6-5 3.4-6.6.2 2.4 1 4 2.6 4.4C8 8 8.6 4.6 10 1z" fill="#E2582B"/><path d="M10 13c1.6 1.6 3 2.8 3 5a3 3 0 0 1-6 0c0-1.7 1.4-2.8 3-5z" fill="#F2B632"/></svg>`;
+const ic = {
+  shelf: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 12h18M7 8.5h4M13 16h4"/></svg>`,
+  cup: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a3 3 0 0 0 3 4M17 6h2.5a3 3 0 0 1-3 4M12 14v4M8.5 20h7"/></svg>`,
+  user: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/></svg>`,
+};
+const dock = `<div class="dock"><div class="on">${ic.shelf}Антресоль</div><div>${ic.cup}Рейтинг</div><div>${ic.user}Профиль</div></div>`;
+const topBar = () => `<div class="top"><div class="ava">И</div><div class="nick">Иван</div><div class="streak">${flame}12 дней</div></div>`;
+// значки маркером для коробок
+const mk = {
+  books: `<svg class="ic" viewBox="0 0 46 46" fill="none" stroke="#3b2a1a" stroke-width="2" stroke-linecap="round"><path d="M8 36V12M14 36V10M20 36V14M26 36l6-22 6 2-6 22"/><path d="M5 37h36"/></svg>`,
+  suitcase: `<svg class="ic" viewBox="0 0 46 46" fill="none" stroke="#3b2a1a" stroke-width="2" stroke-linejoin="round"><rect x="6" y="15" width="34" height="22" rx="3"/><path d="M17 15v-4h12v4M14 15v22M32 15v22"/></svg>`,
+  cup: `<svg class="ic" viewBox="0 0 46 46" fill="none" stroke="#3b2a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h18v9a9 9 0 0 1-18 0z"/><path d="M14 11H9a5 5 0 0 0 6 6M32 11h5a5 5 0 0 1-6 6M23 26v7M16 37h14"/></svg>`,
+  jar: `<svg class="ic" viewBox="0 0 46 46" fill="none" stroke="#3b2a1a" stroke-width="2" stroke-linejoin="round"><rect x="13" y="8" width="20" height="6" rx="1"/><path d="M12 14h22v22a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3z"/><circle cx="23" cy="27" r="5"/></svg>`,
+};
+
+// V2 — коробки
+document.getElementById("v2").innerHTML = `${TG()}<div class="scr">${topBar()}
+  <div class="boxes">
+    <div class="box main noise"><span class="tp"></span><span class="lb">вызов дня, 31.10</span>
+      <span class="stamp">НЕ<br>КАНТОВАТЬ</span>
+      <h2>5 вопросов по 15 секунд</h2>
+      <div class="row"><span class="btn">Достать</span><span>Глеб и Степан<br>уже достали</span></div></div>
+    <div class="box noise"><span class="tp"></span><span class="lb">курс</span><span class="val">урок 3 из 12</span>${mk.books}</div>
+    <div class="box soon noise"><span class="tp"></span><span class="lb">экспедиции</span><span class="val">скоро</span>${mk.suitcase}</div>
+    <div class="box noise"><span class="tp"></span><span class="lb">рейтинг</span><span class="val">3-е место</span>${mk.cup}</div>
+    <div class="box noise"><span class="tp"></span><span class="lb">находки</span><span class="val">34 из 120</span>${mk.jar}</div>
+  </div>
+  <div class="tagrow"><div class="fact"><p>${FACT}</p></div></div>
+</div>${dock}`;
+
+// V3 — фонарь: сцена в SVG, луч на коробке дня
+document.getElementById("v3").innerHTML = `${TG()}<div class="scene"><svg viewBox="0 0 375 430" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="beam" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFD9A0" stop-opacity=".9"/><stop offset=".55" stop-color="#E9A35A" stop-opacity=".35"/><stop offset="1" stop-color="#E9A35A" stop-opacity="0"/></radialGradient>
+    <radialGradient id="dim" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFD9A0" stop-opacity=".18"/><stop offset="1" stop-color="#FFD9A0" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="375" height="430" fill="#120E0B"/>
+  <!-- полка -->
+  <rect x="0" y="176" width="375" height="7" fill="#2a1f17"/><rect x="0" y="372" width="375" height="7" fill="#2a1f17"/>
+  <!-- силуэты: чемодан, книги, кубок, банки (обведены тусклым светом) -->
+  <g fill="#1c1611" stroke="#5a4634" stroke-width="1.2">
+    <rect x="24" y="104" width="104" height="72" rx="6"/><rect x="58" y="94" width="36" height="12" rx="5" fill="none"/>
+    <rect x="150" y="128" width="84" height="12" rx="1"/><rect x="146" y="140" width="90" height="12" rx="1"/><rect x="152" y="152" width="82" height="12" rx="1"/><rect x="148" y="164" width="88" height="12" rx="1"/>
+    <path d="M276 112h34v14a17 17 0 0 1-34 0z"/><rect x="288" y="143" width="10" height="20"/><rect x="278" y="163" width="30" height="13" rx="2"/>
+    <rect x="290" y="300" width="28" height="72" rx="5"/><rect x="326" y="316" width="28" height="56" rx="5"/>
+  </g>
+  <g font-family="Golos Text" font-size="10.5" font-weight="700" fill="#7d6a55" text-anchor="middle">
+    <text x="76" y="196">экспедиции · скоро</text><text x="192" y="196">курс · урок 3</text><text x="293" y="196">рейтинг · 3-е</text><text x="322" y="392">находки · 34</text>
+  </g>
+  <!-- луч фонаря -->
+  <ellipse cx="150" cy="300" rx="150" ry="120" fill="url(#beam)"/>
+  <!-- коробка дня в свете -->
+  <g transform="translate(60 236)">
+    <rect x="0" y="0" width="180" height="136" fill="#C99B62"/><rect x="0" y="0" width="180" height="22" fill="#B4864E"/>
+    <rect x="80" y="0" width="22" height="136" fill="#EBDDB0" opacity=".75"/>
+    <g transform="translate(32 54) rotate(-2)"><rect width="118" height="24" fill="#F4EDDD"/><text x="59" y="18" text-anchor="middle" font-family="Neucha" font-size="18" fill="#2A2421">вызов дня, 31.10</text></g>
+  </g>
+  <!-- житель с фонарём: глаза + огонёк -->
+  <g transform="translate(270 238)"><circle cx="0" cy="0" r="22" fill="url(#dim)"/><circle cx="0" cy="0" r="5" fill="#FFD27A"/>
+    <ellipse cx="22" cy="18" rx="5" ry="6.5" fill="#FFF3C9"/><ellipse cx="38" cy="18" rx="5" ry="6.5" fill="#FFF3C9"/><circle cx="21" cy="19" r="2.4" fill="#120E0B"/><circle cx="37" cy="19" r="2.4" fill="#120E0B"/>
+    <circle cx="22" cy="18" r="8.5" fill="none" stroke="#C9A04A" stroke-width="1.6"/><circle cx="38" cy="18" r="8.5" fill="none" stroke="#C9A04A" stroke-width="1.6"/><path d="M30.5 18h-0" stroke="#C9A04A"/></g>
+  </svg></div>
+  <div class="scr">${topBar()}
+    <div class="lit"><div class="k">Тихон светит сюда</div><h2>Вызов дня: 5 вопросов по 15 секунд</h2><div class="s">Глеб и Степан уже достали</div>
+      <div class="row"><span class="btn">Достать</span><span class="hint">остальное — потрогай в темноте</span></div></div>
+    <div class="fact"><b>Факт дня.</b> <p style="display:inline">${FACT}</p></div>
+  </div>${dock}`;
+
+// V4 — дверцы с бумажками
+document.getElementById("v4").innerHTML = `${TG()}<div class="top">${topBar()}</div>
+  <div class="doors"><div class="door l"><span class="knob"></span></div><div class="door r"><span class="knob"></span></div></div>
+  <div class="stuck ticket"><span class="magnet" style="background:#B8473B"></span><div class="k">Вызов дня, 31 октября</div><h2>5 вопросов по 15 секунд</h2>
+    <div class="row"><span class="btn">Достать</span><span>Глеб и Степан уже достали</span></div></div>
+  <div class="stuck post"><span class="magnet" style="background:#E2582B"></span><b>Экспедиции</b><span>Перу, Титикака<br>скоро</span><span class="st">ПЕРУ</span></div>
+  <div class="stuck medal"><div><b>3</b><span>место<br>в этапе</span></div></div>
+  <div class="stuck book"><b>Курс</b><span>урок 3 из 12</span></div>
+  <div class="stuck jar">находки:<br>34 банки</div>
+  <div class="stuck note"><p>${FACT}</p></div>
+  ${dock}`;
+
+// V5 — опись
+document.getElementById("v5").innerHTML = `${TG()}<div class="scr">
+  <div class="head"><div class="t">ОПИСЬ АНТРЕСОЛИ</div><div class="s"><span>владелец: Иван</span><span>12 дней подряд</span></div></div>
+  <div class="row main"><span class="n">01</span><div><span class="s">коробка, 31.10</span><b>Вызов дня: 5 вопросов по 15 секунд</b><div class="go"><span class="btn">Достать</span></div></div><span></span><span class="st">СЕГОДНЯ</span></div>
+  <div class="row"><span class="n">02</span><div><b>Стопка тетрадей</b><span class="s">курс, урок 3 из 12</span></div><span class="r">›</span></div>
+  <div class="row"><span class="n">03</span><div><b>Кубок</b><span class="s">рейтинг этапа</span></div><span class="r">3-е ›</span></div>
+  <div class="row"><span class="n">04</span><div><b>Банки с находками</b><span class="s">Кунсткамера</span></div><span class="r">34 ›</span></div>
+  <div class="row dim"><span class="n">05</span><div><b>Чемодан</b><span class="s">экспедиции, скоро</span></div><span class="r"></span></div>
+  <div class="fact"><p>${FACT}</p></div>
+  <div class="wk">неделя: <i>✓</i><i>✓</i><i>✓</i><i>✓</i><i style="border-color:#E2582B;color:#E2582B">?</i><i></i><i></i></div>
+</div>${dock}`;
+
+const g = document.getElementById("g");
+const fit = () => { g.style.zoom = 1; g.style.zoom = Math.min(1, (innerWidth - 24) / g.scrollWidth); };
+addEventListener("resize", fit); fit();
+</script>
+</body>
+</html>

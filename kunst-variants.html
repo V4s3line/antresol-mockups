@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кунсткамера: исполнения</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,500&family=Playfair+Display:wght@700;800&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=PT+Mono&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: Nunito; font-weight: 400 900; src: url(fonts/nunito-cyr.woff2) format("woff2"); unicode-range: U+0400-045F; }
+@font-face { font-family: Nunito; font-weight: 400 900; src: url(fonts/nunito-lat.woff2) format("woff2"); }
+:root { --teal:#0DA5B3; --teal-d:#087985; --ink:#24323F; --orange:#EE7A1A; --ok:#2BA84A; --gold:#F2B632; --velvet:#4E3CB0; --velvet-d:#3A2B8C; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #e6e1d3; color: var(--ink); font: 600 16px/1.4 Nunito, system-ui, sans-serif; }
+h1 { font-size: 22px; font-weight: 900; margin: 20px 24px 4px; }
+.lead { margin: 0 24px 8px; color: #5d6b77; font-size: 14px; max-width: 1000px; }
+.matrix { display: grid; grid-template-columns: repeat(4, 375px); gap: 14px 30px; justify-content: center; padding: 10px 20px 48px; width: max-content; margin: 0 auto; }
+.vh { font-size: 13px; color: #5d6b77; font-weight: 700; min-height: 86px; }
+.vh b { display: block; font-size: 19px; font-weight: 900; color: var(--ink); margin-bottom: 2px; }
+.rowlbl { grid-column: 1 / -1; font-size: 15px; font-weight: 900; border-top: 3px solid var(--ink); padding-top: 8px; margin-top: 6px; }
+.phone { position: relative; width: 375px; height: 667px; border-radius: 28px; overflow: hidden; box-shadow: 0 0 0 8px #24323F, 0 20px 50px rgba(0,0,0,.25); }
+.tghead { height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-size: 14px; font-weight: 800; color: #7b8792; position: relative; z-index: 2; }
+.scr { position: absolute; top: 44px; left: 0; right: 0; bottom: 64px; display: flex; flex-direction: column; }
+.dock { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; text-align: center; font-size: 12px; font-weight: 800; }
+.dock > div { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.dock svg { width: 24px; height: 24px; }
+.masc svg { width: 100%; height: auto; display: block; }
+.velvet { background-color: var(--velvet);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  box-shadow: inset 0 8px 22px rgba(0,0,0,.3); }
+.clamp2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ══ K1. Каталог: светлый, сдержанный, засечки, воздух ══ */
+.K1 { background: #FAF8F3; }
+.K1 .scr { padding: 6px 22px 16px; gap: 0; }
+.K1 .serif { font-family: Lora, Georgia, serif; }
+.K1 .top { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid #d9d3c4; }
+.K1 .top .n { font-family: Lora, serif; font-size: 22px; font-weight: 700; }
+.K1 .top .s { font-size: 13px; font-weight: 700; color: #7a7466; display: flex; align-items: center; gap: 6px; }
+.K1 .top .s b { color: var(--orange); font-size: 15px; }
+.K1 .dots { display: inline-flex; gap: 4px; } .K1 .dots i { width: 5px; height: 5px; border-radius: 50%; background: #c9c2b1; } .K1 .dots i.on { background: var(--ink); }
+.K1 .ex { flex: 1 1 auto; display: grid; grid-template-columns: 128px 1fr; gap: 18px; padding: 18px 0; border-bottom: 1px solid #d9d3c4; }
+.K1 .frame { background: #fff; padding: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.12); display: flex; }
+.K1 .frame > div { flex: 1; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
+.K1 .frame .teal { background: var(--teal); }
+.K1 .cap { font-size: 12px; font-weight: 700; color: #7a7466; letter-spacing: .02em; }
+.K1 h2 { font-family: Lora, serif; font-weight: 700; font-size: 26px; line-height: 1.08; margin: 6px 0 8px; }
+.K1 .m { font-size: 13px; color: #6b665a; font-weight: 600; }
+.K1 .btn { display: inline-block; margin-top: 14px; background: var(--orange); color: #fff; padding: 10px 22px; border-radius: 4px; font-weight: 800; font-size: 15px; }
+.K1 .lnk { display: block; margin-top: 10px; font-size: 14px; font-weight: 800; color: var(--teal-d); }
+.K1 .two { display: grid; grid-template-columns: 1fr 1fr; padding: 12px 0; border-bottom: 1px solid #d9d3c4; }
+.K1 .two > div + div { padding-left: 16px; border-left: 1px solid #d9d3c4; }
+.K1 .two .v { font-family: Lora, serif; font-size: 21px; font-weight: 700; }
+.K1 .two .v small { font-family: Nunito; font-size: 13px; color: var(--ok); font-weight: 800; }
+.K1 .fact { padding: 12px 0; border-bottom: 1px solid #d9d3c4; font-family: Lora, serif; font-style: italic; font-size: 14.5px; line-height: 1.35; }
+.K1 .week { padding-top: 10px; }
+.K1 .week .h { display: flex; justify-content: space-between; } .K1 .week .h a { font-size: 13px; font-weight: 800; color: var(--teal-d); }
+.K1 .wk { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; margin-top: 8px; }
+.K1 .wk span { font-size: 11px; color: #7a7466; font-weight: 700; }
+.K1 .wk b { display: block; font-family: Lora, serif; font-size: 15px; font-weight: 700; margin-top: 2px; }
+.K1 .wk b.now { color: var(--orange); }
+.K1 .wk b.e { color: #c9c2b1; }
+.K1 .dock { background: #FAF8F3; border-top: 1px solid #d9d3c4; color: #6b665a; }
+.K1 .dock .on { color: var(--ink); }
+.K1 .dock .pl { width: 44px; height: 44px; border-radius: 50%; background: var(--orange); display: grid; place-items: center; }
+.K1 .dock .pl svg { width: 18px; height: 18px; }
+
+/* ══ K2. Ночной зал: тёмный, прожектор, золото ══ */
+.K2 { background: #161D24; color: #EDE6D6; }
+.K2 .tghead { color: #6f7b86; }
+.K2 .scr { padding: 4px 18px 14px; gap: 12px; }
+.K2 .top { display: flex; align-items: center; gap: 10px; }
+.K2 .ava { width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid #C9A85A; display: grid; place-items: center; font-weight: 800; color: #C9A85A; }
+.K2 .top .n { flex: 1; font-weight: 800; font-size: 17px; }
+.K2 .top .s { font-size: 14px; font-weight: 800; color: var(--orange); display: flex; align-items: center; gap: 5px; }
+.K2 .top .s svg { width: 14px; height: 17px; }
+.K2 .hall { position: relative; flex: 1 1 auto; border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px;
+            background: radial-gradient(ellipse 60% 55% at 70% 18%, rgba(255,240,200,.16), transparent 70%), #1E2730; border: 1px solid #2c3742; }
+.K2 .hall .stand { position: absolute; right: 18px; top: 16px; width: 130px; height: 150px; display: flex; align-items: flex-end; justify-content: center; }
+.K2 .hall .stand.teal { background: var(--teal); border-radius: 65px 65px 0 0; overflow: hidden; }
+.K2 .hall .stand.vel { border-radius: 65px 65px 0 0; overflow: hidden; align-items: center; }
+.K2 .hall .base { position: absolute; right: 10px; top: 166px; width: 146px; height: 8px; background: #2c3742; border-radius: 1px; }
+.K2 .lbl { max-width: 200px; position: relative; z-index: 1; }
+.K2 .lbl .c { font-size: 12px; font-weight: 800; color: #C9A85A; }
+.K2 h2 { font-family: "Playfair Display", serif; font-weight: 800; font-size: 27px; line-height: 1.05; margin: 4px 0 6px; }
+.K2 .m { font-size: 13px; color: #a7b0b8; font-weight: 600; }
+.K2 .btn { display: inline-block; margin-top: 12px; background: var(--orange); color: #fff; padding: 10px 22px; border-radius: 3px; font-weight: 800; font-size: 15px; }
+.K2 .lnk { margin-left: 12px; font-size: 14px; font-weight: 800; color: #6fd0d9; }
+.K2 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #2c3742; border: 1px solid #2c3742; border-radius: 4px; overflow: hidden; }
+.K2 .row > div { background: #1B232B; padding: 9px 12px; }
+.K2 .row .c { font-size: 12px; color: #8a959f; font-weight: 700; }
+.K2 .row .v { font-family: "Playfair Display", serif; font-size: 21px; font-weight: 700; }
+.K2 .row .v small { font-family: Nunito; font-size: 13px; color: #5ccf7a; font-weight: 800; }
+.K2 .fact { font-size: 14px; line-height: 1.35; color: #cfc8b8; border-left: 2px solid #C9A85A; padding-left: 10px; }
+.K2 .wk { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; gap: 4px; }
+.K2 .wk span { font-size: 11px; color: #8a959f; font-weight: 700; display: block; margin-bottom: 3px; }
+.K2 .wk i { display: grid; place-items: center; height: 34px; border-radius: 3px; font-style: normal; font-size: 13px; font-weight: 800; background: #1E2730; border: 1px solid #2c3742; color: #8a959f; }
+.K2 .wk i.ok { color: #EDE6D6; border-color: #3a4a57; }
+.K2 .wk i.now { border-color: var(--orange); color: var(--orange); }
+.K2 .wk i.fill { background: var(--teal); border-color: var(--teal); color: #fff; }
+.K2 .wkh { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; margin-bottom: 6px; } .K2 .wkh a { color: #6fd0d9; }
+.K2 .dock { background: #12181e; border-top: 1px solid #2c3742; color: #8a959f; }
+.K2 .dock .pl { width: 44px; height: 44px; border-radius: 50%; background: var(--orange); display: grid; place-items: center; }
+.K2 .dock .pl svg { width: 18px; height: 18px; }
+
+/* ══ K3. Старинный атлас: гравюра, штриховка, сепия ══ */
+.K3 { background: #F4ECDA; color: #2B2620; }
+.K3 .tghead { color: #8a7d66; }
+.K3 .scr { padding: 4px 18px 14px; gap: 10px; font-family: "Old Standard TT", Georgia, serif; }
+.K3 .top { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #2B2620; padding-bottom: 8px; }
+.K3 .top .n { flex: 1; font-size: 22px; font-weight: 700; }
+.K3 .top .s { font-size: 15px; display: flex; align-items: center; gap: 6px; font-style: italic; }
+.K3 .top .s svg { width: 15px; height: 18px; }
+.K3 .plate { position: relative; flex: 1 1 auto; border: 1px solid #2B2620; outline: 1px solid #2B2620; outline-offset: 3px; margin: 4px; padding: 12px; display: grid; grid-template-columns: 1fr 120px; gap: 10px; }
+.K3 .plate .c { font-size: 12px; letter-spacing: .08em; font-style: italic; color: #6b5e48; }
+.K3 h2 { font-size: 27px; line-height: 1.02; margin: 4px 0 6px; font-weight: 700; }
+.K3 .m { font-size: 14px; font-style: italic; color: #5a4f3d; }
+.K3 .btn { display: inline-block; margin-top: 12px; background: var(--orange); color: #fff; padding: 8px 20px; font-family: Nunito; font-weight: 800; font-size: 15px; border-radius: 2px; }
+.K3 .lnk { display: block; margin-top: 8px; font-family: Nunito; font-size: 13px; font-weight: 800; color: var(--teal-d); }
+.K3 .cameo { align-self: center; width: 120px; height: 150px; border-radius: 50%; border: 1.5px solid #2B2620; overflow: hidden; display: flex; align-items: flex-end; justify-content: center;
+             background: repeating-linear-gradient(-45deg, rgba(13,165,179,.85) 0 2px, rgba(13,165,179,.55) 2px 4px); }
+.K3 .cameo.vel { align-items: center; background-color: var(--velvet); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.K3 .rows { font-size: 15px; }
+.K3 .rows div { display: flex; align-items: baseline; gap: 6px; padding: 3px 0; }
+.K3 .rows .d { flex: 1; border-bottom: 1px dotted #2B2620; transform: translateY(-4px); }
+.K3 .rows b { font-size: 17px; }
+.K3 .rows small { font-style: italic; color: #2c7a3c; }
+.K3 .fact { font-size: 14.5px; line-height: 1.3; font-style: italic; text-align: center; padding: 0 8px; }
+.K3 .fact:before, .K3 .fact:after { content: "— ✦ —"; display: block; font-style: normal; font-size: 11px; color: #8a7d66; }
+.K3 .wk { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; border-top: 1px solid #2B2620; border-bottom: 1px solid #2B2620; }
+.K3 .wk > div { padding: 4px 0; border-right: 1px solid #c8b998; } .K3 .wk > div:last-child { border: 0; }
+.K3 .wk span { font-size: 11px; font-style: italic; color: #6b5e48; display: block; }
+.K3 .wk b { font-size: 16px; }
+.K3 .wk b.now { color: var(--orange); }
+.K3 .wk svg { width: 20px; height: 20px; vertical-align: -4px; }
+.K3 .wkh { display: flex; justify-content: space-between; font-size: 15px; font-weight: 700; } .K3 .wkh a { font-family: Nunito; font-size: 13px; font-weight: 800; color: var(--teal-d); }
+.K3 .dock { background: #F4ECDA; border-top: 1px solid #2B2620; color: #2B2620; font-family: "Old Standard TT", serif; font-size: 13px; font-weight: 400; }
+.K3 .dock .pl { width: 44px; height: 44px; border-radius: 50%; background: var(--orange); display: grid; place-items: center; }
+.K3 .dock .pl svg { width: 18px; height: 18px; }
+
+/* ══ K4. Картотека: шкаф с ящиками, латунные рамки для этикеток ══ */
+.K4 { background: #E9E2D3; }
+.K4 .scr { padding: 4px 12px 12px; gap: 8px; }
+.K4 .mono { font-family: "PT Mono", monospace; }
+.K4 .top { display: flex; align-items: center; gap: 10px; padding: 0 4px; }
+.K4 .ava { width: 32px; height: 32px; border-radius: 6px; background: var(--ink); color: #fff; display: grid; place-items: center; font-weight: 900; }
+.K4 .top .n { flex: 1; font-weight: 900; font-size: 18px; }
+.K4 .top .s { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 15px; }
+.K4 .top .s svg { width: 15px; height: 18px; }
+.K4 .drawer { background: #F6F1E6; border: 1px solid #cdbf9f; border-radius: 6px; padding: 10px 12px; position: relative; }
+.K4 .holder { display: inline-block; border: 1.5px solid #B08D3C; border-radius: 3px; padding: 1px 8px; background: #fffdf6; font-family: "PT Mono", monospace; font-size: 12px; color: #5a4a25; }
+.K4 .main { flex: 1 1 auto; display: grid; grid-template-columns: 1fr 118px; gap: 10px; }
+.K4 .main .tray { border-radius: 4px; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; }
+.K4 .main .tray.teal { background: var(--teal); }
+.K4 .main .tray.vel { align-items: center; }
+.K4 h2 { font-size: 24px; line-height: 1.06; font-weight: 900; margin: 8px 0 4px; }
+.K4 .m { font-size: 13px; font-weight: 700; color: #6b6150; }
+.K4 .btn { display: inline-block; margin-top: 10px; background: var(--orange); color: #fff; padding: 9px 20px; border-radius: 6px; font-weight: 900; font-size: 15px; }
+.K4 .lnk { display: block; margin-top: 8px; font-size: 13px; font-weight: 800; color: var(--teal-d); }
+.K4 .pull { position: absolute; left: 50%; bottom: 5px; width: 34px; height: 5px; margin-left: -17px; border-radius: 3px; background: #B08D3C; opacity: .7; }
+.K4 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.K4 .two .v { font-weight: 900; font-size: 18px; margin-top: 4px; }
+.K4 .two .v small { font-size: 13px; color: var(--ok); }
+.K4 .two .g { font-size: 12px; color: #6b6150; font-weight: 700; }
+.K4 .fact p { margin: 6px 0 0; font-size: 13.5px; font-weight: 700; line-height: 1.3; }
+.K4 .wk { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 6px; }
+.K4 .wk > div { background: #fffdf6; border: 1px solid #cdbf9f; border-radius: 4px; text-align: center; padding: 3px 0 4px; }
+.K4 .wk span { display: block; font-size: 10px; color: #8a7d60; font-weight: 800; }
+.K4 .wk b { font-family: "PT Mono", monospace; font-size: 13px; }
+.K4 .wk > div.now { border-color: var(--orange); } .K4 .wk > div.now b { color: var(--orange); }
+.K4 .wk > div.fill { background: var(--teal); border-color: var(--teal-d); } .K4 .wk > div.fill b, .K4 .wk > div.fill span { color: #fff; }
+.K4 .wkh { display: flex; justify-content: space-between; align-items: center; } .K4 .wkh a { font-size: 13px; font-weight: 800; color: var(--teal-d); }
+.K4 .dock { background: #F6F1E6; border-top: 1px solid #cdbf9f; color: #5a4a25; }
+.K4 .dock .pl { width: 44px; height: 44px; border-radius: 10px; background: var(--orange); display: grid; place-items: center; }
+.K4 .dock .pl svg { width: 18px; height: 18px; }
+</style>
+</head>
+<body>
+<h1>Кунсткамера: четыре исполнения</h1>
+<p class="lead">Одна идея (твой кабинет редкостей, сыгранное ложится на фиолетовый бархат), четыре разных исполнения. Верхний ряд — утро до игры, нижний — после вызова дня. Выберите столбец, который нравится, или скажите, что взять из разных.</p>
+<div class="matrix">
+  <div class="vh"><b>1. Каталог</b>Светлый и сдержанный, как каталог выставки: засечки, тонкие линии, много воздуха. Яркое — только кнопка и экспонат.</div>
+  <div class="vh"><b>2. Ночной зал</b>Тёмный музей после закрытия: экспонат под лучом света, золотые подписи, остальное в тени.</div>
+  <div class="vh"><b>3. Старинный атлас</b>Гравюра и старая книга: шрифт как в дореволюционных изданиях, штриховка, двойная рамка, отточия.</div>
+  <div class="vh"><b>4. Картотека</b>Шкаф с ящичками: каждый блок — ящик с латунной рамкой для этикетки, неделя — ряд карточек.</div>
+  <div class="rowlbl">Утро, до игры</div>
+  <div class="phone K1" id="k1a"></div><div class="phone K2" id="k2a"></div><div class="phone K3" id="k3a"></div><div class="phone K4" id="k4a"></div>
+  <div class="rowlbl">После вызова дня</div>
+  <div class="phone K1" id="k1b"></div><div class="phone K2" id="k2b"></div><div class="phone K3" id="k3b"></div><div class="phone K4" id="k4b"></div>
+</div>
+
+<script src="mascot/mascot-rig.js"></script>
+<script src="mascot/mascot.js"></script>
+<script>
+const TG = `<div class="tghead"><span>✕ Закрыть</span><span>Умники и умницы</span><span>⋯</span></div>`;
+const FACT = "У осьминога три сердца и голубая кровь: два сердца качают кровь через жабры, третье — по всему телу.";
+const I = {
+  flame: `<svg viewBox="0 0 20 24"><path d="M10 1c1 4 7 7 7 13a7 7 0 0 1-14 0c0-3 1.6-5 3.4-6.6.2 2.4 1 4 2.6 4.4C8 8 8.6 4.6 10 1z" fill="#EE7A1A"/><path d="M10 13c1.6 1.6 3 2.8 3 5a3 3 0 0 1-6 0c0-1.7 1.4-2.8 3-5z" fill="#F2B632"/></svg>`,
+  cup: (c) => `<svg viewBox="0 0 26 26" fill="none" stroke="${c}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M7 3h12v6a6 6 0 0 1-12 0z"/><path d="M7 5H3.5a3.5 3.5 0 0 0 4 4.5M19 5h3.5a3.5 3.5 0 0 1-4 4.5M13 15v5M8.5 23h9"/></svg>`,
+  user: (c) => `<svg viewBox="0 0 26 26" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round"><circle cx="13" cy="9" r="5"/><path d="M4 23c0-5 4-8 9-8s9 3 9 8"/></svg>`,
+  play: `<svg viewBox="0 0 24 24"><path d="M8 5v14l12-7z" fill="#fff"/></svg>`,
+  target: `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>`,
+};
+const dock = (c, done, sq) => `<div class="dock"><div>${I.cup(c)}Рейтинг</div><div><span class="pl" style="${done ? "background:var(--teal)" : ""}">${done ? I.target : I.play}</span></div><div>${I.user(c)}Профиль</div></div>`;
+const masc = (e, w) => `<div class="masc" data-e="${e}" style="width:${w}px;margin-bottom:-6px"></div>`;
+const WK = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"], RES = ["4/5", "5/5", "3/5", "4/5"];
+
+// медали в разных манерах
+const medalLine = (w) => `<svg width="${w}" height="${w * 1.15}" viewBox="0 0 80 92"><path d="M40 6l30 17v40L40 80 10 63V23z" fill="#0DA5B3" stroke="#fff" stroke-width="2"/><path d="M40 14l23 13v32L40 72 17 59V27z" fill="none" stroke="#fff" stroke-opacity=".5"/><text x="40" y="52" text-anchor="middle" font-family="Lora" font-weight="700" font-size="20" fill="#fff">4/5</text></svg>`;
+const medalGold = (w) => `<svg width="${w}" height="${w * 1.15}" viewBox="0 0 80 92"><path d="M40 4l32 18v42L40 82 8 64V22z" fill="#C9A85A"/><path d="M40 10l26.5 15v36L40 76 13.5 61V25z" fill="#0DA5B3"/><text x="40" y="52" text-anchor="middle" font-family="Playfair Display" font-weight="800" font-size="21" fill="#fff">4/5</text></svg>`;
+const medalEngr = (w) => `<svg width="${w}" height="${w * 1.15}" viewBox="0 0 80 92"><defs><pattern id="h" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" stroke="#087985" stroke-width="1.4"/></pattern></defs><path d="M40 5l31 17.5v41L40 81 9 63.5v-41z" fill="#F4ECDA" stroke="#2B2620" stroke-width="1.5"/><path d="M40 12l25 14v34L40 74 15 60V26z" fill="url(#h)" stroke="#2B2620"/><circle cx="40" cy="45" r="15" fill="#F4ECDA" stroke="#2B2620"/><text x="40" y="51" text-anchor="middle" font-family="Old Standard TT" font-weight="700" font-size="15" fill="#2B2620">4/5</text></svg>`;
+const medalPin = (w) => `<svg width="${w}" height="${w * 1.15}" viewBox="0 0 80 92"><path d="M40 6l30 17v40L40 80 10 63V23z" fill="#0DA5B3" stroke="#B08D3C" stroke-width="4"/><text x="40" y="51" text-anchor="middle" font-family="PT Mono" font-size="19" fill="#fff">4/5</text></svg>`;
+
+// ── K1. Каталог
+const k1 = (done) => `${TG}<div class="scr">
+  <div class="top"><span class="n">Иван</span><span class="s"><b>12</b> дней подряд <span class="dots">${WK.map((_, i) => `<i class="${i < (done ? 5 : 4) ? "on" : ""}"></i>`).join("")}</span></span></div>
+  <div class="ex"><div class="frame"><div class="${done ? "velvet" : "teal"}" style="${done ? "align-items:center" : ""}">${done ? medalLine(84) : masc("hello", 118)}</div></div>
+    <div><div class="cap">${done ? "Вызов дня, в коллекции" : "Вызов дня, экспонат № 304"}</div>
+      ${done ? `<h2>3-е место из 27</h2><div class="m">4 из 5 верно, 38,2 с. Глеб 5/5, Степан 3/5</div><span class="btn">Поделиться</span><a class="lnk">Разбор ответов</a>`
+             : `<h2>5 вопросов по 15 секунд</h2><div class="m">До 23:59. Глеб и Степан уже сыграли</div><span class="btn">Играть</span>`}</div></div>
+  <div class="two"><div><div class="cap">Этап, ноябрь</div><div class="v">3-е <small>↑ 6</small></div></div><div><div class="cap">Тренировка</div><div class="v">37 <small style="color:#7a7466">68%</small></div></div></div>
+  <div class="fact"><div class="clamp2">${FACT}</div></div>
+  <div class="week"><div class="h"><span class="cap">Неделя</span><a>Календарь</a></div>
+    <div class="wk">${WK.map((d, i) => `<div><span>${d}</span><b class="${i === 4 && !done ? "now" : i > 4 ? "e" : ""}">${i < 4 ? RES[i] : i === 4 ? (done ? "4/5" : "сег.") : i === 6 ? "×2,5" : "·"}</b></div>`).join("")}</div></div>
+</div>${dock("#6b665a", done)}`;
+
+// ── K2. Ночной зал
+const k2 = (done) => `${TG}<div class="scr">
+  <div class="top"><div class="ava">И</div><span class="n">Иван</span><span class="s">${I.flame}12</span></div>
+  <div class="hall">${done ? `<div class="stand vel velvet">${medalGold(92)}</div>` : `<div class="stand teal">${masc("hello", 128)}</div>`}<div class="base"></div>
+    <div class="lbl"><div class="c">${done ? "Вызов дня · в твоём зале" : "Вызов дня · до 23:59"}</div>
+      ${done ? `<h2>3-е место<br>из 27</h2><div class="m">4 из 5, 38,2 с</div><span class="btn">Поделиться</span><a class="lnk">Разбор</a>`
+             : `<h2>5 вопросов<br>по 15 секунд</h2><div class="m">Глеб и Степан уже сыграли</div><span class="btn">Играть</span>`}</div></div>
+  <div class="row"><div><div class="c">Этап, ноябрь</div><div class="v">3-е <small>↑ 6</small></div></div><div><div class="c">Тренировка</div><div class="v">37 <small style="color:#8a959f">68%</small></div></div></div>
+  <div class="fact clamp2">${FACT}</div>
+  <div><div class="wkh"><span>Неделя</span><a>Календарь</a></div>
+    <div class="wk">${WK.map((d, i) => `<div><span>${d}</span><i class="${i < 4 ? "ok" : i === 4 ? (done ? "fill" : "now") : ""}">${i < 4 ? RES[i] : i === 4 ? (done ? "4/5" : "сег.") : i === 6 ? "×2,5" : ""}</i></div>`).join("")}</div></div>
+</div>${dock("#8a959f", done)}`.replace("· в твоём зале", "в твоём зале").replace("Вызов дня · до 23:59", "Вызов дня, до 23:59");
+
+// ── K3. Атлас
+const k3 = (done) => `${TG}<div class="scr">
+  <div class="top"><span class="n">Иван</span><span class="s">${I.flame}двенадцатый день</span></div>
+  <div class="plate"><div><div class="c">${done ? "Таблица IV. Вызов дня" : "Таблица IV. Вызов дня"}</div>
+      ${done ? `<h2>Третье место из 27</h2><div class="m">четыре верных из пяти, 38,2 с</div><span class="btn">Поделиться</span><a class="lnk">Разбор ответов</a>`
+             : `<h2>Пять вопросов по 15 секунд</h2><div class="m">до 23:59; Глеб и Степан уже сыграли</div><span class="btn">Играть</span>`}</div>
+    <div class="cameo ${done ? "vel velvet" : ""}">${done ? medalEngr(84) : masc("hello", 116)}</div></div>
+  <div class="rows"><div><span>Этап, ноябрь</span><span class="d"></span><b>3-е</b><small>↑ 6</small></div><div><span>Тренировка</span><span class="d"></span><b>37</b><small style="color:#6b5e48">68%</small></div></div>
+  <div class="fact"><span class="clamp2">${FACT}</span></div>
+  <div><div class="wkh"><span>Неделя</span><a>Календарь</a></div>
+    <div class="wk">${WK.map((d, i) => `<div><span>${d}</span><b class="${i === 4 && !done ? "now" : ""}">${i < 4 ? RES[i] : i === 4 ? (done ? "4/5" : "сег.") : i === 6 ? "×2,5" : "&nbsp;"}</b></div>`).join("")}</div></div>
+</div>${dock("#2B2620", done)}`;
+
+// ── K4. Картотека
+const k4 = (done) => `${TG}<div class="scr">
+  <div class="top"><div class="ava">И</div><span class="n">Иван</span><span class="s">${I.flame}12</span></div>
+  <div class="drawer main"><div><span class="holder">${done ? "№ 304 · в коллекции" : "№ 304 · вызов дня"}</span>
+      ${done ? `<h2>3-е место из 27</h2><div class="m">4 из 5, 38,2 с. Глеб 5/5, Степан 3/5</div><span class="btn">Поделиться</span><a class="lnk">Разбор ответов</a>`
+             : `<h2>5 вопросов по 15 секунд</h2><div class="m">До 23:59. Глеб и Степан уже сыграли</div><span class="btn">Играть</span>`}</div>
+    <div class="tray ${done ? "vel velvet" : "teal"}">${done ? medalPin(80) : masc("hello", 116)}</div><span class="pull"></span></div>
+  <div class="two"><div class="drawer"><span class="holder">этап, ноябрь</span><div class="v">3-е место <small>↑ 6</small></div><span class="pull"></span></div>
+    <div class="drawer"><span class="holder">тренировка</span><div class="v">37 <span class="g">точность 68%</span></div><span class="pull"></span></div></div>
+  <div class="drawer fact"><span class="holder">факт дня</span><p class="clamp2">${FACT}</p></div>
+  <div class="drawer"><div class="wkh"><span class="holder">неделя</span><a>Календарь</a></div>
+    <div class="wk">${WK.map((d, i) => `<div class="${i === 4 ? (done ? "fill" : "now") : ""}"><span>${d}</span><b>${i < 4 ? RES[i] : i === 4 ? (done ? "4/5" : "сег.") : i === 6 ? "×2,5" : "&nbsp;"}</b></div>`).join("")}</div></div>
+</div>${dock("#5a4a25", done)}`.replaceAll(" · ", ", ");
+
+const put = (id, h) => (document.getElementById(id).innerHTML = h);
+put("k1a", k1(false)); put("k1b", k1(true));
+put("k2a", k2(false)); put("k2b", k2(true));
+put("k3a", k3(false)); put("k3b", k3(true));
+put("k4a", k4(false)); put("k4b", k4(true));
+document.querySelectorAll(".phone .masc").forEach((el) => Mascot.create(el, el.dataset.e).play());
+
+// всё в ширину окна: четыре столбца уменьшаются, а не уезжают вбок
+const mx = document.querySelector(".matrix");
+const fit = () => { mx.style.zoom = 1; mx.style.zoom = Math.min(1, (innerWidth - 24) / mx.scrollWidth); };
+addEventListener("resize", fit); fit();
+</script>
+</body>
+</html>

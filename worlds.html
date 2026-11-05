@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Миры: проработка</title>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@500;600;700;800&family=Neucha&family=Caveat:wght@600;700&family=PT+Serif:wght@400;700&family=Lora:ital,wght@0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #e9e6df; color: #2A2421; font: 600 15px/1.4 "Golos Text", system-ui, sans-serif; }
+h1 { font-size: 24px; font-weight: 800; margin: 22px 24px 4px; }
+.lead { margin: 0 24px 10px; color: #5c554c; max-width: 1180px; }
+.wrap { width: max-content; margin: 0 auto; padding: 10px 20px 40px; }
+.row { display: grid; grid-template-columns: 380px 375px 375px; gap: 34px; margin: 26px 0 40px; align-items: start; }
+.info h2 { font-size: 21px; font-weight: 800; margin: 0 0 4px; }
+.info .idea { font-size: 14px; color: #4a443c; margin: 0 0 12px; }
+.info table { border-collapse: collapse; width: 100%; font-size: 13px; background: #fff; border-radius: 8px; overflow: hidden; }
+.info td { padding: 7px 10px; vertical-align: top; border-bottom: 1px solid #eee7da; }
+.info td:first-child { width: 112px; font-weight: 800; color: #2A2421; }
+.info td:last-child { color: #4a443c; font-weight: 600; }
+.info tr.risk td { background: #FFF4EC; }
+.sw { display: flex; gap: 4px; margin: 12px 0 0; } .sw i { width: 36px; height: 18px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+.cap { font-size: 15px; font-weight: 800; margin: 0 0 10px; }
+
+.phone { position: relative; width: 375px; height: 667px; border-radius: 30px; overflow: hidden; box-shadow: 0 0 0 8px #1d1916, 0 20px 50px rgba(0,0,0,.25); background: var(--wall, #fff); color: var(--ink); }
+.tghead { position: absolute; top: 0; left: 0; right: 0; height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-size: 14px; font-weight: 700; color: var(--tg, #5c554c); z-index: 5; }
+.scene { position: absolute; top: 0; left: 0; width: 375px; height: 603px; }
+.scene svg { display: block; width: 375px; height: 603px; }
+.ov { position: absolute; z-index: 4; }
+.topbar { top: 50px; left: 14px; right: 14px; display: flex; align-items: center; gap: 10px; }
+.ava { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: var(--ink); color: #fff; }
+.nick { flex: 1; font-weight: 800; font-size: 17px; color: var(--topc, var(--ink)); }
+.streak { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 14px; background: var(--card); color: var(--ink); padding: 4px 10px 4px 8px; border-radius: 99px; }
+.streak svg { width: 14px; height: 17px; }
+.today { left: 14px; right: 14px; display: flex; align-items: center; gap: 12px; background: var(--card); border-radius: 10px; padding: 9px 12px; box-shadow: 0 6px 16px rgba(20,15,10,.18); }
+.today .t { flex: 1; min-width: 0; } .today .k { font-size: 12px; font-weight: 700; color: var(--muted); }
+.today b { display: block; font-size: 17px; font-weight: 800; line-height: 1.15; font-family: var(--head, inherit); } .today .s { font-size: 12.5px; color: var(--muted); }
+.btn { background: var(--accent); color: #fff; font-weight: 800; font-size: 15px; padding: 11px 16px; border-radius: 8px; white-space: nowrap; box-shadow: inset 0 -2px 0 rgba(0,0,0,.18); display: inline-block; }
+.dock { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; background: var(--card); border-top: 1px solid var(--edge); display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; align-items: center; font-size: 11.5px; font-weight: 700; color: var(--muted); z-index: 6; }
+.dock > div { display: flex; flex-direction: column; align-items: center; gap: 2px; } .dock .on { color: var(--ink); } .dock svg { width: 24px; height: 24px; }
+.page { position: absolute; z-index: 4; font-family: "PT Serif", serif; color: #2B2420; }
+.page .k { font-family: "Golos Text"; font-size: 11.5px; font-weight: 700; color: #8A7B68; }
+.page h3 { margin: 2px 0 4px; font-size: 20px; line-height: 1.1; }
+.page .s { font-size: 12.5px; color: #6E6253; line-height: 1.3; }
+.note-t { position: absolute; z-index: 4; font-family: Neucha; font-size: 14.5px; line-height: 1.15; color: #2B2420; transform: rotate(2deg); }
+.why { max-width: 1180px; margin: 0 auto 50px; padding: 0 24px; color: #4a443c; font-size: 14.5px; }
+.why b { color: #2A2421; }
+</style>
+</head>
+<body>
+<h1>Миры: проработка</h1>
+<p class="lead">Четыре мира вместо пяти, и у каждого своя раскладка, а не обложка поверх полки. Для каждого мира показаны два экрана: как он выглядит сегодня и как меняется. Слева расписано, где в нём главное действие, где разделы, что растёт и куда встают новые разделы. Всё в сценах на чём-то стоит: на полу, на ступенях, на столе.</p>
+<div class="wrap" id="w"></div>
+<div class="why">
+  <p><b>Как сравнивать.</b> Вопрос не «какая картинка красивее», а «в каком мире хочется появляться каждый день и видеть, что что-то выросло». Главное отличие: в библиотеке растёт общее дело канала, в храме — твой месяц, в небе — твоё созвездие. Стол удобнее всех, но в нём почти ничего не растёт.</p>
+</div>
+
+<script>
+const FACT = "У осьминога три сердца и голубая кровь. Два качают кровь через жабры, третье — по всему телу.";
+const flame = `<svg viewBox="0 0 20 24"><path d="M10 1c1 4 7 7 7 13a7 7 0 0 1-14 0c0-3 1.6-5 3.4-6.6.2 2.4 1 4 2.6 4.4C8 8 8.6 4.6 10 1z" fill="#E2582B"/><path d="M10 13c1.6 1.6 3 2.8 3 5a3 3 0 0 1-6 0c0-1.7 1.4-2.8 3-5z" fill="#F2B632"/></svg>`;
+const ic = {
+  home: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg>`,
+  cup: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a3 3 0 0 0 3 4M17 6h2.5a3 3 0 0 1-3 4M12 14v4M8.5 20h7"/></svg>`,
+  user: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/></svg>`,
+};
+const dock = () => `<div class="dock"><div class="on">${ic.home}Главная</div><div>${ic.cup}Рейтинг</div><div>${ic.user}Профиль</div></div>`;
+const tg = () => `<div class="tghead"><span>✕ Закрыть</span><span>Антресоль</span><span>⋯</span></div>`;
+const topbar = () => `<div class="ov topbar"><div class="ava">И</div><div class="nick">Иван</div><div class="streak">${flame}12 дней</div></div>`;
+const tag = (x, y, txt, bg = "#2A2421", fg = "#fff", fs = 10.5) => { const w = txt.length * fs * .6 + 12; return `<g transform="translate(${x} ${y})"><rect width="${w}" height="${fs + 7}" rx="${(fs + 7) / 2}" fill="${bg}"/><text x="${w / 2}" y="${fs + 2}" text-anchor="middle" font-family="Golos Text" font-weight="700" font-size="${fs}" fill="${fg}">${txt}</text></g>`; };
+const rnd = s => { const x = Math.sin(s * 127.1) * 43758.5453; return x - Math.floor(x); };
+const eyes = (x, y, sh = .5) => `<ellipse cx="${x + 8}" cy="${y + 1}" rx="20" ry="12" fill="#120d0a" opacity="${sh}"/><g><ellipse cx="${x}" cy="${y}" rx="4.5" ry="6" fill="#FFF3C9"/><ellipse cx="${x + 16}" cy="${y}" rx="4.5" ry="6" fill="#FFF3C9"/><circle cx="${x + 1.3}" cy="${y + 1.4}" r="2.2" fill="#120d0a"/><circle cx="${x + 17.3}" cy="${y + 1.4}" r="2.2" fill="#120d0a"/><animate attributeName="opacity" values="1;1;0;1;1" keyTimes="0;.9;.93;.96;1" dur="4.5s" repeatCount="indefinite"/></g>`;
+const BOOKC = ["#3E73A0", "#C24E3F", "#E0B145", "#4E8A5C", "#E7DCC2", "#8C6A9E", "#B5653A", "#2F5F7A"];
+// ряд книг на полке (низ = yb): заполнено долей f, дальше — обгоревшие огрызки, если burnt
+function shelfRow(x0, x1, yb, f, seed, burnt, hMin = 20, hVar = 9) {
+  let s = "", x = x0, i = 0; const lim = x0 + (x1 - x0) * f;
+  while (x < x1 - 4) {
+    const r = rnd(seed + i), w = 5 + Math.round(r * 4);
+    if (x < lim) { const h = hMin + Math.round(rnd(seed + i + 50) * hVar); s += `<rect x="${x}" y="${yb - h}" width="${w}" height="${h}" fill="${BOOKC[Math.floor(r * 8)]}"/>`; }
+    else if (burnt && r > .55) { const h = 3 + Math.round(rnd(seed + i + 70) * 6); s += `<rect x="${x}" y="${yb - h}" width="${w}" height="${h}" fill="#2A221D"/>`; }
+    x += w + 1; i++;
+  }
+  return s;
+}
+// SVG-сцены рисуются на весь экран до дока: 375×603, шапка Telegram сверху поверх сцены
+
+/* ════════════ 1. СПАСЁННАЯ БИБЛИОТЕКА: здание в разрезе ════════════ */
+function library(st) {
+  const f = st ? .9 : .38, burnt = !st, o = 44; // o — сдвиг под шапку
+  const shelves = (x0, x1, yTop, yBot, n, seed) => {
+    let s = `<rect x="${x0 - 4}" y="${yTop}" width="${x1 - x0 + 8}" height="${yBot - yTop}" fill="#8A5E38"/><rect x="${x0}" y="${yTop + 4}" width="${x1 - x0}" height="${yBot - yTop - 4}" fill="${burnt ? "#4A3C33" : "#5E4330"}"/>`;
+    const step = (yBot - yTop - 4) / n;
+    for (let k = 1; k <= n; k++) { const yb = yTop + 4 + step * k - 3; s += shelfRow(x0 + 2, x1 - 2, yb, Math.max(0, Math.min(1, f + .15 - .12 * k)), seed + k * 20, burnt, step - 12, 5) + `<rect x="${x0}" y="${yb}" width="${x1 - x0}" height="3" fill="#8A5E38"/>`; }
+    return s; };
+  const winBoard = `<path d="M-4 26l52 10M-4 50l52-8" stroke="#A88660" stroke-width="7"/>`;
+  return `<svg viewBox="0 0 375 603"><defs>
+    <linearGradient id="lsky${st}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8EC6E2"/><stop offset="1" stop-color="#DCEEF0"/></linearGradient>
+    <linearGradient id="soot${st}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A221D" stop-opacity=".5"/><stop offset=".7" stop-color="#2A221D" stop-opacity=".08"/><stop offset="1" stop-color="#2A221D" stop-opacity="0"/></linearGradient>
+    <linearGradient id="lbeam${st}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4CF" stop-opacity=".75"/><stop offset="1" stop-color="#FFF4CF" stop-opacity="0"/></linearGradient>
+    <radialGradient id="lamp${st}" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFE7A8" stop-opacity=".8"/><stop offset="1" stop-color="#FFE7A8" stop-opacity="0"/></radialGradient></defs>
+  <rect width="375" height="603" fill="url(#lsky${st})"/>
+  <g transform="translate(0 ${o})">
+  <circle cx="320" cy="70" r="15" fill="#FFF6D6"/><circle cx="320" cy="70" r="28" fill="#FFF6D6" opacity=".35"/>
+  <g fill="#fff" opacity=".85"><ellipse cx="54" cy="70" rx="26" ry="7"/><ellipse cx="70" cy="64" rx="14" ry="7"/></g>
+  <!-- купол на барабане: рейтинг -->
+  <rect x="112" y="122" width="151" height="12" fill="#DCCBAB"/>
+  <path d="M116 124A71 66 0 0 1 259 124Z" fill="#E8DAC0" stroke="#CDBB98" stroke-width="2"/>
+  <path d="M127 124A60 55 0 0 1 248 124Z" fill="${burnt ? "#86766A" : "#F6EBD3"}"/>
+  ${burnt ? `<path d="M204 66l10 5 7-4 8 9 9 3 4 10-14 1-9-7-9 2-6-10z" fill="#BFE0EE" stroke="#2A221D" stroke-width="2"/>` : ""}
+  <rect x="181" y="50" width="13" height="10" fill="#DCCBAB"/><path d="M178 50l9.5-8 9.5 8z" fill="#B9A27F"/>
+  <g transform="translate(160 90)"><rect x="18" y="0" width="20" height="34" fill="#D6AC4C"/><rect x="0" y="12" width="18" height="22" fill="#C9C2B4"/><rect x="38" y="18" width="18" height="16" fill="#C08552"/>
+    <text x="28" y="20" text-anchor="middle" font-family="Golos Text" font-weight="800" font-size="11" fill="#5E4512">1</text><text x="9" y="28" text-anchor="middle" font-family="Golos Text" font-weight="800" font-size="10" fill="#4A443C">2</text><text x="47" y="30" text-anchor="middle" font-family="Golos Text" font-weight="800" font-size="10" fill="#fff">3</text>
+    <path d="M47 18V5" stroke="#2A2421" stroke-width="1.5"/><path d="M47 5h10l-3 3 3 3H47z" fill="#E06A2E"/></g>
+  
+  <!-- карниз и внешние стены -->
+  <rect x="8" y="134" width="359" height="10" fill="#DCCBAB"/><rect x="8" y="144" width="359" height="3" fill="#BFA982"/>
+  ${tag(124, 131, "Рейтинг этапа · ты 3-й")}
+  <rect x="12" y="147" width="12" height="226" fill="#E8DAC0"/><rect x="351" y="147" width="12" height="226" fill="#E8DAC0"/>
+  <!-- ЭТАЖ 2, антресоль: курс | находки -->
+  <rect x="24" y="147" width="159" height="92" fill="#F2E6CC"/><rect x="192" y="147" width="159" height="92" fill="${burnt ? "#D2C3AA" : "#F2E6CC"}"/>
+  <rect x="183" y="147" width="9" height="92" fill="#E8DAC0"/>
+  ${shelves(32, 136, 156, 239, 3, 1)}
+  <!-- стремянка: ножки на полу, верх опирается на стеллаж -->
+  <g stroke="#7A5232" stroke-width="3.5" stroke-linecap="round"><path d="M150 239L136 160M168 239L152 160"/></g>
+  <g stroke="#7A5232" stroke-width="2.5">${[1, 2, 3, 4].map(k => { const t = k / 5, y = 239 - t * 79, xl = 150 - t * 14, xr = 168 - t * 16; return `<path d="M${xl} ${y}H${xr}"/>`; }).join("")}</g>
+  ${tag(30, 222, "Курс · урок 3 из 12")}
+  <!-- кабинет редкостей: находки -->
+  <g transform="translate(200 158)"><rect width="94" height="81" fill="#7A5232"/><rect x="5" y="5" width="84" height="34" fill="#DCEBE6"/><rect x="5" y="43" width="84" height="33" fill="#DCEBE6"/>
+    <path d="M47 5v71" stroke="#7A5232" stroke-width="3"/>
+    <rect x="12" y="18" width="11" height="19" rx="3" fill="#A9D3C8"/><circle cx="17.5" cy="29" r="3.5" fill="#E06A2E"/><path d="M58 37c0-8 12-8 12 0z" fill="#E0B145"/>
+    ${st ? `<path d="M30 37c0-10 4-15 10-15" stroke="#4E8A5C" stroke-width="2.5" fill="none"/><path d="M76 37l4-14 4 14z" fill="#8C6A9E"/><circle cx="18" cy="66" r="7" fill="none" stroke="#B5653A" stroke-width="3"/><circle cx="18" cy="66" r="2.5" fill="#B5653A"/><rect x="34" y="57" width="10" height="17" rx="3" fill="#D3E2AE"/><path d="M58 74l6-14 6 14z" fill="#3E73A0"/><rect x="74" y="62" width="10" height="12" rx="2" fill="#C24E3F"/>`
+      : `<path d="M56 48l10 12M72 50l-6 10" stroke="#fff" stroke-width="1.5"/><rect x="18" y="66" width="18" height="8" fill="#2A221D" opacity=".5"/>`}
+    <path d="M10 8l14 30M52 46l12 28" stroke="#fff" stroke-opacity=".55" stroke-width="2"/></g>
+  <g transform="translate(305 160)"><path d="M0 70V18a19 19 0 0 1 38 0v52z" fill="#BFE0EE"/>${burnt ? winBoard : ""}<path d="M0 70V18a19 19 0 0 1 38 0v52zM19 0v70M0 38h38" fill="none" stroke="#8A5E38" stroke-width="3"/></g>
+  ${tag(200, 222, "Находки · 34")}
+  ${burnt ? `<rect x="24" y="147" width="327" height="92" fill="url(#soot${st})"/>` : ""}
+  <!-- перекрытие -->
+  <rect x="12" y="239" width="351" height="9" fill="#C9B590"/><rect x="12" y="248" width="351" height="2" fill="#9C8763"/>
+  <!-- ЭТАЖ 1: читальный зал -->
+  <rect x="24" y="250" width="327" height="116" fill="#E5D2B4"/>
+  ${[66, 166, 266].map((x, k) => `<g transform="translate(${x} 260)"><path d="M0 62V20a22 22 0 0 1 44 0v42z" fill="${burnt && k === 2 ? "#6E5E52" : "#BFE0EE"}"/>
+      ${burnt && k === 2 ? winBoard : `<path d="M22 0v62M0 32h44" stroke="#8A5E38" stroke-width="2.5"/>`}
+      <path d="M0 62V20a22 22 0 0 1 44 0v42z" fill="none" stroke="#8A5E38" stroke-width="3.5"/></g>`).join("")}
+  ${[66, 166].concat(st ? [266] : []).map(x => `<path d="M${x} 322h44l22 44h-88z" fill="url(#lbeam${st})"/>`).join("")}
+  ${shelves(30, 56, 296, 366, 2, 7)}${shelves(320, 346, 296, 366, 2, 9)}
+  <!-- стол, лампы, книга дня -->
+  <rect x="72" y="330" width="232" height="7" rx="1" fill="#8A5E38"/><rect x="82" y="337" width="6" height="29" fill="#6E4A2C"/><rect x="288" y="337" width="6" height="29" fill="#6E4A2C"/>
+  ${[110, 266].map(x => `<circle cx="${x}" cy="322" r="26" fill="url(#lamp${st})"/><g transform="translate(${x} 310)"><rect x="-1.5" y="6" width="3" height="14" fill="#B08B33"/><rect x="-8" y="18" width="16" height="2" rx="1" fill="#B08B33"/><path d="M-12 8h24l-4-9h-16z" fill="#2F6B52"/></g>`).join("")}
+  <circle cx="188" cy="318" r="30" fill="#FFE7A8" opacity=".3"/>
+  <g transform="translate(160 316)"><path d="M0 14l28-3 28 3H0z" fill="#E8DCC4"/><path d="M0 14C8 5 20 5 28 9 36 5 48 5 56 14z" fill="#FFFBF0" stroke="#D9C9A8" stroke-width="1"/><path d="M28 9v5" stroke="#C9B590"/>
+    <path d="M10 -4l2 4M28 -10v5M46 -4l-2 4" stroke="#E0B145" stroke-width="2" stroke-linecap="round"/></g>
+  <g fill="#7A5232"><rect x="56" y="318" width="5" height="48"/><rect x="56" y="342" width="22" height="4"/><rect x="74" y="346" width="4" height="20"/>
+    <rect x="314" y="318" width="5" height="48"/><rect x="297" y="342" width="22" height="4"/><rect x="297" y="346" width="4" height="20"/></g>
+  ${eyes(208, 355, .55)}
+  ${tag(132, 286, "Вызов дня · раскрыт на столе")}
+  ${burnt ? `<rect x="24" y="250" width="327" height="116" fill="url(#soot${st})" opacity=".6"/>` : ""}
+  <!-- пол, земля, подвал -->
+  <rect x="12" y="366" width="351" height="8" fill="#C9B590"/>
+  <rect y="372" width="375" height="200" fill="#B49A76"/><path d="M0 371h12M363 371h12" stroke="#7FA45E" stroke-width="5"/>
+  <g fill="#A58A66">${Array.from({ length: 18 }, (_, k) => `<circle cx="${(rnd(k + 300) * 375).toFixed(1)}" cy="${(380 + rnd(k + 400) * 170).toFixed(1)}" r="${(1.5 + rnd(k + 500) * 2).toFixed(1)}"/>`).join("")}</g>
+  <rect x="24" y="374" width="327" height="66" fill="#8C7863"/><rect x="12" y="374" width="12" height="72" fill="#CDBB98"/><rect x="351" y="374" width="12" height="72" fill="#CDBB98"/><rect x="12" y="440" width="351" height="6" fill="#CDBB98"/>
+  <g transform="translate(38 406)"><rect width="46" height="34" rx="3" fill="#7A4A2A"/><path d="M0 10h46" stroke="#5C3620" stroke-width="3"/><rect x="19" y="8" width="8" height="8" fill="#D6AC4C"/></g>
+  <g transform="translate(90 416)"><rect width="34" height="24" rx="2" fill="#5F7A8C"/><path d="M0 8h34" stroke="#465C6B" stroke-width="2"/></g>
+  <g transform="translate(160 384)"><path d="M0 56V24a27 24 0 0 1 54 0v32z" fill="#5C3E2A"/><path d="M-4 24l62 16M-4 44l62-12" stroke="#B08B5C" stroke-width="7"/></g>
+  <g transform="translate(262 402)"><path d="M0 38h70V12a35 12 0 0 0-70 0z" fill="#6E5A47"/><path d="M10 38V16M26 38V8M44 38V8M60 38V14" stroke="#5C4A3A" stroke-width="2"/></g>
+  ${tag(136, 450, "Экспедиции · зал заколочен", "#F2E6CC", "#2A2421")}
+  ${tag(86, 40, st ? "канал спас 8 830 книг из 10 000" : "канал спас 3 412 книг из 10 000", "#fff", "#2A2421", 11)}
+  </g></svg>`;
+}
+const W1 = {
+  name: "1. Спасённая библиотека", idea: "Здание в разрезе, как кукольный дом: купол, антресоль, читальный зал, подвал. Пожар уже позади, но следы ещё видны. Каждый верный ответ в канале возвращает книгу на полку, и библиотека оживает у всех вместе.",
+  rows: [["Главное", "Книга, раскрытая на столе читального зала, — вызов дня. Ниже она продублирована карточкой с кнопкой, чтобы пальцу было куда попасть."],
+    ["Разделы", "Этажи и залы: купол — рейтинг этапа, антресоль — курс (стеллаж) и находки (кабинет редкостей), подвал — экспедиции."],
+    ["Что растёт", "Общий счётчик книг канала: полки заполняются, копоть уходит, доски с окон снимают. Растёт у всех одинаково, это повод звать людей."],
+    ["Новый раздел", "Открывается заколоченный зал. Первым на очереди подвал с экспедициями: пока раздела нет, дверь в досках."],
+    ["Тёмная тема", "Та же сцена ночью: окна светятся, горят лампы."],
+    ["Название", "Ложится прямо: антресоль — второй ярус библиотеки."]],
+  risk: "Мелко: шесть зон на одном экране. Нужны крупные подписи и приближение к залу по тапу. Рисовать придётся много.",
+  vars: { wall: "#DCEEF0", card: "#FFFFFF", edge: "#E6DCCB", ink: "#2A2421", muted: "#7A7268", accent: "#E06A2E" },
+  sw: ["#8EC6E2", "#F2E6CC", "#8A5E38", "#2F6B52", "#E06A2E", "#2A2421"],
+  phones: [{ cap: "Сегодня, 5 ноября: следы пожара", st: 0 }, { cap: "Через три недели: полки почти полные", st: 1 }],
+  render(p) { return `<div class="scene">${library(p.st)}</div>${tg()}${topbar()}
+    <div class="ov today" style="top:520px"><div class="t"><div class="k">Вызов дня, 5 ноября</div><b>5 вопросов по 15 секунд</b><div class="s">${p.st ? "верный ответ — книга на полку" : "Глеб и Степан уже сыграли"}</div></div><span class="btn">Читать</span></div>${dock()}`; }
+};
+
+/* ════════════ 2. ХРАМ МЕСЯЦА: каждый день — барабан колонны ════════════ */
+function temple(st) {
+  const done = st ? 25 : 4, cracked = st ? [9, 17] : [2], o = 44;
+  const cx = c => 50 + c * 36, slotY = l => 392 - (l + 1) * 26;
+  let cols = "";
+  for (let c = 0; c < 8; c++) {
+    cols += `<rect x="${cx(c) - 3}" y="389" width="32" height="4" fill="#E2DACA"/>`;
+    for (let l = 0; l < 4; l++) {
+      const n = c * 4 + l, x = cx(c), y = slotY(l);
+      if (n < done) { const cr = cracked.includes(n);
+        cols += `<rect x="${x}" y="${y}" width="26" height="26" fill="url(#tcol${st})"/><path d="M${x + 6} ${y}v26M${x + 13} ${y}v26M${x + 20} ${y}v26" stroke="#D6CDB9" stroke-width="1"/><path d="M${x} ${y + .5}h26" stroke="#CFC5B1"/>
+        ${cr ? `<rect x="${x}" y="${y}" width="26" height="26" fill="#9C9384" opacity=".35"/><path d="M${x + 4} ${y + 3}l6 7-3 6 7 8" stroke="#6E665A" stroke-width="1.5" fill="none"/>` : ""}`;
+        if (l === 3) cols += `<rect x="${x - 4}" y="${y - 6}" width="34" height="6" fill="#ECE5D6"/><path d="M${x - 4} ${y - 6}h34" stroke="#D6CDB9"/>`;
+      } else if (n < 30) cols += `<rect x="${x + .75}" y="${y + .75}" width="24.5" height="24.5" fill="none" stroke="#fff" stroke-opacity=".75" stroke-dasharray="3 3" stroke-width="1.5"/>`;
+    }
+  }
+  // деревянный кран (стоит на стилобате) держит барабан дня над его местом
+  const tc = Math.floor(done / 4), tl = done % 4, tx = cx(tc), ty = slotY(tl);
+  const bx = tx + 13 + 30, apexY = ty - 46;
+  const crane = `<g stroke="#8A5E38" stroke-width="4" stroke-linecap="round"><path d="M${bx - 9} 391L${bx} ${apexY}M${bx + 9} 391L${bx} ${apexY}"/></g>
+    <path d="M${bx - 6} 362h12M${bx - 3.5} 330h7" stroke="#8A5E38" stroke-width="2.5"/>
+    <path d="M${bx} ${apexY}L${tx + 13} ${apexY - 8}" stroke="#8A5E38" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M${tx + 13} ${apexY - 8}V${ty - 20}" stroke="#5C3620" stroke-width="1.2"/><path d="M${tx + 4} ${ty - 14}l9-6 9 6" stroke="#5C3620" stroke-width="1.2" fill="none"/>
+    <circle cx="${tx + 13}" cy="${ty - 3}" r="28" fill="#FFF1C9" opacity=".4"/>
+    <rect x="${tx}" y="${ty - 14}" width="26" height="22" fill="url(#tcol${st})" stroke="#C8643B" stroke-width="2"/>`;
+  return `<svg viewBox="0 0 375 603"><defs>
+    <linearGradient id="tsky${st}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FA3D6"/><stop offset=".75" stop-color="#CDE6F4"/></linearGradient>
+    <linearGradient id="tcol${st}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FDFBF6"/><stop offset=".6" stop-color="#EEE7D9"/><stop offset="1" stop-color="#D8CFBD"/></linearGradient>
+    <linearGradient id="thill${st}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D3C495"/><stop offset="1" stop-color="#B8A574"/></linearGradient></defs>
+  <rect width="375" height="603" fill="url(#tsky${st})"/>
+  <g transform="translate(0 ${o})">
+  <circle cx="300" cy="120" r="20" fill="#FFF7D6"/><circle cx="300" cy="120" r="40" fill="#FFF7D6" opacity=".3"/>
+  <g fill="#fff" opacity=".85"><ellipse cx="80" cy="150" rx="34" ry="8"/><ellipse cx="100" cy="143" rx="18" ry="8"/><ellipse cx="210" cy="96" rx="22" ry="6"/></g>
+  <!-- море и корабль: экспедиции -->
+  <rect y="296" width="375" height="44" fill="#4F93C4"/><path d="M0 306h375M0 320h375" stroke="#fff" stroke-opacity=".3" stroke-dasharray="12 16"/>
+  <g transform="translate(18 270)"><path d="M0 28h44l-6 8H6z" fill="#8A522C"/><path d="M22 0v28" stroke="#5C3620" stroke-width="2"/><path d="M22 2l16 22H22z" fill="#FFFBF0"/><path d="M21 6L8 24h13z" fill="#E8DCC4"/></g>
+  ${tag(4, 236, "Экспедиции")}
+  <path d="M0 340c90-26 260-30 375-10v273H0z" fill="url(#thill${st})"/>
+  <!-- призрак крыши -->
+  <g fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="1.5" stroke-dasharray="5 4"><path d="M38 270h300v14H38zM38 270L188 222l150 48"/></g>
+  <text x="188" y="262" text-anchor="middle" font-family="Lora" font-style="italic" font-weight="600" font-size="11" fill="#fff">крыша — когда достроишь этап</text>
+  <text x="188" y="176" text-anchor="middle" font-family="Lora" font-weight="700" font-size="30" fill="#fff">Храм ноября</text><text x="188" y="198" text-anchor="middle" font-family="Lora" font-style="italic" font-weight="600" font-size="14" fill="#F4FAFE">${done} барабанов из 30 · ещё ${30 - done} дней</text>
+  <path d="M70 120l6-4 6 4M92 108l5-3 5 3" stroke="#fff" stroke-width="1.6" fill="none" opacity=".8"/>
+  <!-- стилобат -->
+  <rect x="34" y="392" width="308" height="10" fill="#ECE5D6"/><rect x="26" y="402" width="324" height="10" fill="#E2DACA"/><rect x="18" y="412" width="340" height="10" fill="#D6CDB9"/>
+  <text x="188" y="420" text-anchor="middle" font-family="Lora" font-weight="700" font-size="9" letter-spacing="1.5" fill="#8B8170">НОЯБРЬ · ${done} ИЗ 30 ДНЕЙ</text>
+  ${cols}${crane}
+  <path d="M${cx(0) + 4} 389c-4-14 4-22 0-34" stroke="#6E8A3E" stroke-width="2" fill="none"/>
+  <path d="M354 356c-2-24 2-38-6-50" stroke="#7B6248" stroke-width="5" fill="none"/>
+  <g fill="#8A9A5B"><ellipse cx="346" cy="300" rx="24" ry="14"/><ellipse cx="364" cy="314" rx="14" ry="10"/><ellipse cx="330" cy="314" rx="12" ry="8"/></g>
+  <!-- артефакты у подножия -->
+  <g transform="translate(40 428)"><path d="M10 0h10v5c7 3 10 10 10 17s-5 13-15 13S0 29 0 22s3-14 10-17z" fill="#C8643B"/><path d="M4 18h22" stroke="#22303D" stroke-width="2"/></g>
+  <g transform="translate(166 436)"><rect width="44" height="16" rx="8" fill="#F3E7C8"/><circle cx="0" cy="8" r="8" fill="#E2D2A8"/><circle cx="44" cy="8" r="8" fill="#E2D2A8"/><path d="M8 6h28M8 11h20" stroke="#B19A68" stroke-width="1.5"/></g>
+  <g transform="translate(296 424)"><path d="M18 2c-10 4-16 14-14 26M18 2c10 4 16 14 14 26" stroke="#6E8A3E" stroke-width="3" fill="none"/><g fill="#8AA24F">${[[6,10],[3,18],[4,26],[30,10],[33,18],[32,26]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="4" ry="2.2"/>`).join("")}</g><text x="18" y="24" text-anchor="middle" font-family="Lora" font-weight="700" font-size="13" fill="#22303D">3</text></g>
+  ${tag(20, 466, "Находки 34", "#22303D")}${tag(146, 466, "Курс · урок 3", "#22303D")}${tag(278, 466, "Рейтинг 3-е", "#22303D")}
+  </g></svg>`;
+}
+const W2 = {
+  name: "2. Храм месяца", idea: "Руины античного храма на холме у моря. Этап (месяц) — это один храм, а каждый сыгранный день — барабан колонны. Сегодняшний барабан висит на деревянном кране над своим местом: сыграл — встал.",
+  rows: [["Главное", "Барабан на кране. Под храмом карточка с кнопкой «Поставить»."],
+    ["Разделы", "Предметы у подножия: амфора — находки, свиток — курс, лавровый венок — рейтинг. Корабль в море — экспедиции."],
+    ["Что растёт", "Твой месяц целиком: 30 мест под барабаны. Пропуск оставляет барабан с трещиной: заметно, но не стыдно. Достроил этап — у храма появляется крыша."],
+    ["Новый раздел", "Новый предмет у подножия или постройка рядом. Каждый этап — новый храм, за сезон — целый холм."],
+    ["Тёмная тема", "Закат у моря, мрамор тёплый."],
+    ["Название", "С «Антресолью» не связан: нужно либо новое название, либо храм как «картинка на стене антресоли»."]],
+  risk: "Античность легко уводит в учебник истории. Нужно держать тёплый рисованный стиль, а не мраморную 3D-открытку.",
+  vars: { wall: "#CDE6F4", card: "#FFFFFF", edge: "#E6DFD1", ink: "#22303D", muted: "#7A7E84", accent: "#C8643B", head: "Lora, serif" },
+  sw: ["#5FA3D6", "#F6F2EA", "#D3C495", "#C8643B", "#8A9A5B", "#22303D"],
+  phones: [{ cap: "5 ноября: стоит первая колонна", st: 0 }, { cap: "26 ноября: 25 дней, два с трещиной", st: 1 }],
+  render(p) { return `<div class="scene">${temple(p.st)}</div>${tg()}${topbar()}
+    <div class="ov today" style="top:535px;padding:7px 10px"><div class="t"><div class="k">${p.st ? "26" : "5"} ноября · барабан дня</div><b style="font-size:16px">5 вопросов по 15 секунд</b></div><span class="btn">Поставить</span></div>${dock()}`; }
+};
+
+/* ════════════ 3. ОБСЕРВАТОРИЯ: месяц складывается в созвездие ════════════ */
+function observatory(st) {
+  const done = st ? 25 : 4, missed = st ? [9, 17] : [2], o = 44;
+  const pts = Array.from({ length: 30 }, (_, i) => [187 + 42 * Math.sin(i * .52) + 9 * Math.sin(i * 1.7), 96 + i * 7.6]);
+  let lines = "", stars = "";
+  for (let i = 0; i < 30; i++) { const [x, y] = pts[i];
+    if (i < done) { if (i > 0) lines += `<path d="M${pts[i - 1][0]} ${pts[i - 1][1]}L${x} ${y}" stroke="#F2B05E" stroke-opacity="${missed.includes(i) || missed.includes(i - 1) ? .25 : .75}" stroke-width="1.3"/>`;
+      stars += missed.includes(i) ? `<circle cx="${x}" cy="${y}" r="2" fill="#8C8FB8"/>` : `<circle cx="${x}" cy="${y}" r="7" fill="#FFE3A3" opacity=".18"/><circle cx="${x}" cy="${y}" r="3.4" fill="#FFE3A3"/>`; }
+    else if (i > done) stars += `<circle cx="${x}" cy="${y}" r="1.4" fill="#7076AE"/>`; }
+  const [tx, ty] = pts[done];
+  const target = `<circle cx="${tx}" cy="${ty}" r="11" fill="none" stroke="#FFE3A3" stroke-width="1.6" stroke-dasharray="3 3"><animateTransform attributeName="transform" type="rotate" from="0 ${tx} ${ty}" to="360 ${tx} ${ty}" dur="12s" repeatCount="indefinite"/></circle>`;
+  const px = 250, py = 382, ang = Math.atan2(ty - py, tx - px) * 180 / Math.PI;
+  return `<svg viewBox="0 0 375 603"><defs>
+    <linearGradient id="osky${st}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F2A63"/><stop offset="1" stop-color="#4A4F8C"/></linearGradient>
+    <linearGradient id="otube${st}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7C46A"/><stop offset=".5" stop-color="#C9A04A"/><stop offset="1" stop-color="#8F6E2C"/></linearGradient>
+    <radialGradient id="oglow${st}" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFC978" stop-opacity=".5"/><stop offset="1" stop-color="#FFC978" stop-opacity="0"/></radialGradient></defs>
+  <rect width="375" height="603" fill="#3B3668"/>
+  <g transform="translate(0 ${o})">
+  <g fill="none" stroke="#4A447A" stroke-width="10">${[-1, 1].map(s => [0, 1, 2].map(k => `<path d="M${187 + s * (100 + k * 50)} -44Q${187 + s * (130 + k * 60)} 220 ${187 + s * (140 + k * 70)} 430"/>`).join("")).join("")}</g>
+  <!-- щель купола -->
+  <path d="M118 -44h139v376H118z" fill="url(#osky${st})"/>
+  <g fill="#C9CCF0">${Array.from({ length: 44 }, (_, k) => `<circle cx="${(122 + rnd(k + 11) * 131).toFixed(1)}" cy="${(-40 + rnd(k + 22) * 360).toFixed(1)}" r="${(.5 + rnd(k + 33)).toFixed(2)}"/>`).join("")}</g>
+  ${lines}${stars}${target}
+  <rect x="112" y="-44" width="7" height="378" fill="#B08B33"/><rect x="256" y="-44" width="7" height="378" fill="#B08B33"/><path d="M112 333h151" stroke="#B08B33" stroke-width="5"/>
+  ${tag(126, 48, st ? "созвездие ноября · 23 звезды" : "созвездие ноября · 3 звезды", "#F2B05E", "#1F2547")}
+  <!-- пол -->
+  <rect y="430" width="375" height="173" fill="#5B4636"/><path d="M0 430h375" stroke="#7C5A3C" stroke-width="4"/>
+  <g stroke="#4D3A2C" stroke-width="1.2"><path d="M0 452h375M0 478h375M0 508h375"/></g>
+  <circle cx="310" cy="350" r="84" fill="url(#oglow${st})"/>
+  <!-- книжный шкаф: курс -->
+  <g transform="translate(14 322)"><rect width="74" height="108" fill="#6E4A2C"/><rect x="4" y="4" width="66" height="100" fill="#3A2A20"/>
+    ${[0, 1, 2].map(k => `<rect x="4" y="${34 + k * 34}" width="66" height="3" fill="#6E4A2C"/>`).join("")}
+    ${shelfRow(6, 68, 34, .9, 41, false, 22, 6)}${shelfRow(6, 68, 68, .7, 52, false, 22, 6)}${shelfRow(6, 68, 102, .8, 63, false, 22, 6)}</g>
+  ${tag(14, 302, "Курс · урок 3", "#FFF6D8", "#1F2547")}
+  <!-- грифельная доска на треноге: рейтинг -->
+  <g transform="translate(96 358)"><path d="M8 72L16 30M56 72L48 30M32 72V48" stroke="#7C5A3C" stroke-width="3.5" stroke-linecap="round"/>
+    <rect x="2" y="2" width="60" height="46" fill="#2E3B35" stroke="#8A6141" stroke-width="3"/>
+    <text x="32" y="21" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="14" fill="#EDEBE0">рейтинг</text><text x="32" y="40" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="17" fill="#F2B05E">ты 3-й</text></g>
+  <!-- сундук: экспедиции -->
+  <g transform="translate(168 400)"><path d="M0 30h50V10a25 10 0 0 0-50 0z" fill="#8A522C"/><path d="M0 14h50" stroke="#5C3620" stroke-width="3"/><rect x="21" y="11" width="8" height="8" fill="#D6AC4C"/></g>
+  ${tag(140, 440, "Экспедиции · скоро", "#FFF6D8", "#1F2547")}
+  <!-- телескоп: тумба на полу -->
+  <path d="M232 430l8-42h20l8 42z" fill="#6E4A2C"/><rect x="238" y="380" width="24" height="9" fill="#8A6141"/>
+  <g transform="translate(${px} ${py}) rotate(${ang.toFixed(1)})"><rect x="-34" y="-9" width="130" height="18" rx="3" fill="url(#otube${st})"/><rect x="96" y="-12" width="14" height="24" rx="3" fill="#B08B33"/><rect x="-46" y="-5" width="14" height="10" rx="2" fill="#8F6E2C"/><circle cx="0" cy="0" r="5" fill="#5C3620"/></g>
+  <!-- комод с метеоритами и свечой: находки -->
+  <g transform="translate(292 344)"><rect width="70" height="86" fill="#7A5232"/>${[0, 1, 2].map(k => `<rect x="6" y="${8 + k * 26}" width="58" height="20" fill="#8A6141"/><rect x="29" y="${15 + k * 26}" width="12" height="4" rx="1" fill="#D6AC4C"/>`).join("")}
+    <path d="M8 0c2-8 10-10 16-6 4-6 12-4 14 2 6-2 10 2 8 4z" fill="#6D6A78"/><rect x="52" y="-16" width="6" height="16" fill="#FFF6D8"/><path d="M55 -24c-3 3-3 7 0 7s3-4 0-7z" fill="#FFC24A"/></g>
+  ${tag(290, 300, "Находки · 34", "#FFF6D8", "#1F2547")}
+  ${eyes(210, 418, .6)}
+  </g></svg>`;
+}
+const W3 = {
+  name: "3. Обсерватория", idea: "Ты внутри купола обсерватории, в щели ночное небо. Каждый сыгранный день зажигает звезду, за месяц складывается твоё созвездие. Телескоп всегда смотрит туда, где загорится сегодняшняя.",
+  rows: [["Главное", "Пунктирное кольцо в небе, куда смотрит телескоп. Карточка «Зажечь» внизу, на полу."],
+    ["Разделы", "Вещи на полу у стены: шкаф с атласами — курс, грифельная доска — рейтинг, комод с метеоритами — находки, сундук — экспедиции."],
+    ["Что растёт", "Твоё созвездие месяца. Пропуск — тусклая звезда, линия через неё бледнее. В конце этапа созвездие получает имя, им можно поделиться картинкой."],
+    ["Новый раздел", "Новый прибор у стены. Экспедиции можно сделать картой звёздного неба."],
+    ["Тёмная тема", "Родная: мир ночной, но цветной, не чёрный. Светлую тему придётся делать «сумерками»."],
+    ["Название", "Обсерватория под крышей — тоже чердак, но «Антресоль» уже не звучит."]],
+  risk: "Самый тёмный из четырёх, а ты просил не депрессивно. Держится только на индиго и тёплом свете: без них станет мрачно.",
+  vars: { wall: "#3B3668", card: "#FFFFFF", edge: "#DADBEA", ink: "#1F2547", muted: "#727591", accent: "#E8673C", tg: "#B9BCE0", topc: "#FFFFFF" },
+  sw: ["#1F2A63", "#3B3668", "#F2B05E", "#E8673C", "#C9A04A", "#5B4636"],
+  phones: [{ cap: "5 ноября: три звезды и одна тусклая", st: 0 }, { cap: "26 ноября: созвездие почти готово", st: 1 }],
+  render(p) { return `<div class="scene">${observatory(p.st)}</div>${tg()}${topbar()}
+    <div class="ov today" style="top:520px"><div class="t"><div class="k">Звезда ${p.st ? "26" : "5"} ноября</div><b>5 вопросов по 15 секунд</b><div class="s">Глеб и Степан уже зажгли</div></div><span class="btn">Зажечь</span></div>${dock()}`; }
+};
+
+/* ════════════ 4. РАБОЧИЙ СТОЛ ТИХОНА: вид сверху ════════════ */
+function desk(st) {
+  const sh = `filter="url(#dsh${st})"`;
+  return `<svg viewBox="0 0 375 603"><defs>
+    <pattern id="dwood${st}" width="375" height="46" patternUnits="userSpaceOnUse"><rect width="375" height="46" fill="#C2915E"/><path d="M0 45.5h375" stroke="#A87A4B" stroke-width="1.2"/>
+      <path d="M0 14c60-4 120 4 190 0s130-6 185 0M0 30c80 3 150-3 230 1s100 2 145-1" stroke="#B4834F" stroke-width="1" fill="none" opacity=".6"/></pattern>
+    <radialGradient id="dlamp${st}" cx="16%" cy="22%" r="75%"><stop offset="0" stop-color="#FFF1C4" stop-opacity=".7"/><stop offset=".45" stop-color="#FFF1C4" stop-opacity=".15"/><stop offset="1" stop-color="#3A2414" stop-opacity=".28"/></radialGradient>
+    <filter id="dsh${st}" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="3" dy="5" stdDeviation="3" flood-color="#3A2414" flood-opacity=".35"/></filter></defs>
+  <rect width="375" height="603" fill="url(#dwood${st})"/>
+  <g transform="translate(0 44)">
+  <!-- лампа: основание + абажур сверху -->
+  <g ${sh}><circle cx="40" cy="126" r="15" fill="#B08B33"/><circle cx="56" cy="104" r="32" fill="#2F6B52"/><circle cx="56" cy="104" r="22" fill="#3B7D60"/><circle cx="56" cy="104" r="6" fill="#B08B33"/></g>
+  <!-- стопка книг: курс -->
+  <g transform="translate(140 52) rotate(5)" ${sh}><rect x="6" y="6" width="100" height="66" rx="2" fill="#B8473B"/><rect x="2" y="3" width="100" height="66" rx="2" fill="#E0B145"/><rect width="100" height="66" rx="2" fill="#3E73A0"/>
+    <rect x="8" y="8" width="84" height="50" rx="1" fill="none" stroke="#E0B145" stroke-width="1.5"/>
+    <text x="50" y="30" text-anchor="middle" font-family="PT Serif" font-weight="700" font-size="14" fill="#FFF6E0">Курс</text><text x="50" y="46" text-anchor="middle" font-family="PT Serif" font-size="11" fill="#E6EEF5">урок 3 из 12</text></g>
+  ${eyes(150, 136, .5)}
+  <!-- медаль на ленте: рейтинг -->
+  <g transform="translate(284 46)" ${sh}><path d="M14 0h22l-6 36h-10z" fill="#C24E3F"/><path d="M26 0h22l-10 36h-8z" fill="#3E73A0"/>
+    <path d="M31 34l20 11v23L31 79 11 68V45z" fill="#D6AC4C" stroke="#A8822F" stroke-width="2"/><text x="31" y="64" text-anchor="middle" font-family="Golos Text" font-weight="800" font-size="17" fill="#5E4512">3</text></g>
+  <text x="315" y="144" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="16" fill="#4A2E18">рейтинг, 3-е</text>
+  <!-- раскрытая книга дня -->
+  <g transform="translate(187 248) rotate(-1.5)" ${sh}>
+    <path d="M-170 -86h340v176h-340z" fill="#8A522C"/>
+    <path d="M-165 -90Q-80 -98 0 -84V90Q-80 78 -165 86z" fill="#FFFBF0"/><path d="M165 -90Q80 -98 0 -84V90Q80 78 165 86z" fill="#FFFDF6"/>
+    <path d="M-12 -84Q0 -80 12 -84V90Q0 86 -12 90z" fill="#000" opacity=".07"/>
+    <path d="M36 -86v186l7-8 7 8v-186" fill="#C8452F"/>
+    ${st ? `<g transform="translate(108 -40) rotate(-10)"><rect x="-48" y="-16" width="96" height="32" rx="3" fill="none" stroke="#2F7A55" stroke-width="3"/><text x="0" y="6" text-anchor="middle" font-family="Golos Text" font-weight="800" font-size="13" fill="#2F7A55" letter-spacing="1">ПРОВЕРЕНО</text></g>` : `<text x="104" y="-40" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="17" fill="#8A7B68">не подглядывать</text>`}
+  </g>
+  <!-- коробка находок: вид сверху -->
+  <g transform="translate(18 358) rotate(-3)" ${sh}><rect width="96" height="84" rx="3" fill="#7A5232"/>
+    ${[0, 1, 2].map(r => [0, 1, 2].map(c => `<rect x="${6 + c * 30}" y="${6 + r * 25}" width="25" height="21" fill="#E8DCC4"/>`).join("")).join("")}
+    ${[[18, 16, "#E06A2E"], [48, 16, "#3E73A0"], [78, 16, "#8C6A9E"], [18, 41, "#4E8A5C"], [48, 41, "#E0B145"], [18, 66, "#B5653A"]].concat(st ? [[78, 41, "#C24E3F"]] : []).map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="6" fill="${c}"/>`).join("")}</g>
+  <text x="66" y="462" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="16" fill="#4A2E18">находки · ${st ? 35 : 34}</text>
+  <!-- записка Тихона под лупой: факт дня -->
+  <g transform="translate(212 400) rotate(2)" ${sh}><rect x="-82" y="-42" width="164" height="88" fill="#FFFDF2"/><path d="M-82 -42h164" stroke="#E2D2A8" stroke-width="3"/></g>
+  <text x="212" y="460" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="14" fill="#4A2E18" transform="rotate(2 212 460)">записка Тихона</text>
+  <g ${sh}><circle cx="284" cy="432" r="22" fill="#DCEFF2" opacity=".4" stroke="#B08B33" stroke-width="4"/><path d="M300 448l24 24" stroke="#5C3620" stroke-width="8" stroke-linecap="round"/></g>
+  <!-- конверт с сургучом: экспедиции -->
+  <g transform="translate(82 508) rotate(-5)" ${sh}><rect x="-58" y="-28" width="116" height="58" fill="#F1E5CB"/><path d="M-58 -28L0 6l58-34" fill="none" stroke="#D9C9A8" stroke-width="2"/><circle cx="0" cy="6" r="11" fill="#B8473B"/><path d="M-4 2l8 8M4 2l-8 8" stroke="#8A2F24" stroke-width="2"/></g>
+  <text x="150" y="514" font-family="Caveat" font-weight="700" font-size="15" fill="#4A2E18">← экспедиции, скоро</text>
+  <!-- чашка чая -->
+  <g ${sh}><circle cx="326" cy="508" r="24" fill="#F6F0E2"/><circle cx="326" cy="508" r="17" fill="#9A5B2E"/><circle cx="320" cy="502" r="5" fill="#B87A45" opacity=".6"/><path d="M349 498a10 10 0 0 1 0 20" stroke="#F6F0E2" stroke-width="6" fill="none"/></g>
+  </g>
+  <rect width="375" height="603" fill="url(#dlamp${st})"/>
+  </svg>`;
+}
+const W4 = {
+  name: "4. Рабочий стол Тихона", idea: "Вид сверху на стол, за которым Тихон проверяет факты. Никаких полок и этажей: все разделы — вещи на столе. Главное — раскрытая книга по центру: в ней и вопрос, и кнопка.",
+  rows: [["Главное", "Раскрытая книга в центре экрана. Кнопка прямо на странице, отдельная карточка не нужна."],
+    ["Разделы", "Стопка книг — курс, медаль — рейтинг, коробка с ячейками — находки, конверт с сургучом — экспедиции, записка под лупой — факт дня."],
+    ["Что растёт", "Слабее всех миров: заполняется коробка находок, на конверте появляются марки. Зато после игры Тихон ставит на странице штамп «ПРОВЕРЕНО» — это прямо его характер."],
+    ["Новый раздел", "Новая вещь на столе. Больше 7–8 вещей — и станет тесно."],
+    ["Тёмная тема", "Ночь: светлый круг только от лампы, края стола в тени."],
+    ["Название", "Нейтрально: стол Тихона стоит на антресоли, название живёт."]],
+  risk: "Самый удобный в работе, но меньше всего «мира»: это интерфейс в виде предметов, а не место, куда хочется возвращаться.",
+  vars: { wall: "#C2915E", card: "#FFFBF2", edge: "#E6D6BC", ink: "#2B2420", muted: "#7A6B5A", accent: "#C8452F" },
+  sw: ["#C2915E", "#FFFBF0", "#2F6B52", "#C8452F", "#3E73A0", "#2B2420"],
+  phones: [{ cap: "Утро: книга раскрыта на вопросах", st: 0 }, { cap: "После игры: штамп «ПРОВЕРЕНО»", st: 1 }],
+  render(p) { return `<div class="scene">${desk(p.st)}</div>${tg()}${topbar()}
+    <div class="page" style="left:34px;top:218px;width:140px">${p.st
+      ? `<div class="k">Вызов дня, 5 ноября</div><h3>4 из 5</h3><div class="s">3-е место сегодня.<br>Ошибка в 4-м вопросе, про Луну.</div>`
+      : `<div class="k">Вызов дня, 5 ноября</div><h3>5 вопросов по 15 секунд</h3><div class="s">Глеб и Степан уже сыграли</div>`}</div>
+    <div class="page" style="left:${p.st ? 236 : 248}px;top:322px">${p.st ? `<span class="btn" style="background:#2B2420">Поделиться</span>` : `<span class="btn">Начать</span>`}</div>
+    <div class="note-t" style="left:140px;top:404px;width:146px">${FACT.slice(0, 66)}…</div>${dock()}`; }
+};
+
+const W = [W1, W2, W3, W4];
+const vars = v => Object.entries(v).map(([k, x]) => `--${k}:${x}`).join(";");
+document.getElementById("w").innerHTML = W.map(w => `<div class="row">
+  <div class="info"><h2>${w.name}</h2><p class="idea">${w.idea}</p>
+    <table>${w.rows.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("")}<tr class="risk"><td>Риск</td><td>${w.risk}</td></tr></table>
+    <div class="sw">${w.sw.map(c => `<i style="background:${c}"></i>`).join("")}</div></div>
+  ${w.phones.map(p => `<div><p class="cap">${p.cap}</p><div class="phone" style="${vars(w.vars)}">${w.render(p)}</div></div>`).join("")}
+</div>`).join("");
+
+const g = document.getElementById("w");
+const fit = () => { g.style.zoom = 1; g.style.zoom = Math.min(1, (innerWidth - 24) / g.scrollWidth); };
+addEventListener("resize", fit); fit();
+</script>
+</body>
+</html>
