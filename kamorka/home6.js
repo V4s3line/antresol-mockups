@@ -168,14 +168,16 @@ scroll.addEventListener("click", e => {
 });
 // дверцы; при входе вещи по очереди коротко вспыхивают (один раз)
 const open = () => { if (door.classList.contains("open")) return; buzz("medium"); door.classList.add("open"); ph.classList.remove("shut");
-  setTimeout(() => { door.classList.add("gone"); peek(); }, reduce ? 0 : 950); };
+  setTimeout(() => { door.classList.add("gone"); ready.then(peek); }, reduce ? 0 : 950); };
 const peek = () => { if (reduce) return; R.layers.filter(s => s.kind === "item" && L[s.id].shown).forEach((s, i) => {
   setTimeout(() => { if (!cur) overlay(s.id).classList.add("peek"); setTimeout(() => overlay(s.id).classList.remove("peek"), 700); }, 400 + i * 380); }); };
 door.addEventListener("click", open);
 door.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") open(); });
 document.getElementById("again").onclick = () => { clear(); closeScroll(); door.classList.remove("open", "gone"); ph.classList.add("shut"); };
 
-build().then(() => {
+// дверцы можно открыть раньше, чем догрузится комната (~8 МБ) — подсветка вещей ждёт загрузки
+const ready = build();
+ready.then(() => {
   if (QQ.get("open")) setTimeout(open, 300);
   if (QQ.get("pick")) setTimeout(() => pick(QQ.get("pick")), 1600);
 });
