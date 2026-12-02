@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Антресоль: каморка из слоёв</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="antresol.css?v=9">
+<style>
+/* Главная «каморка Тихона» v6 (26.11): та же картина, что home5 (room_v5b), но собрана из слоёв по img/h6/room.json —
+   фон-коробка, вещи (PNG с прозрачностью), их тени и общий свет (чёрные слои с прозрачностью — то же, что умножение).
+   Слои делает brand/rebrand/room_layers.py, правка руками — PSD brand/rebrand/room/room.psd → room_sync.py.
+   Параметры: ?demo=1 — показать пример новой вещи (корзинка на ковре), ?slots=1 — рамки свободных мест, ?streak=N, ?open=1. */
+:root { --pg:#CFC8BE; --pgInk:#16191E; --pgMut:#4B525C; --plate: Literata, "PT Serif", serif; }
+html, body { margin: 0; background: var(--pg); color: var(--pgInk); font: 400 15px/1.45 Onest, system-ui, sans-serif; }
+.stage { display: flex; flex-wrap: wrap; gap: 40px; justify-content: center; align-items: flex-start; padding: 24px 16px 60px; }
+.col h2 { font: 700 20px/1.2 Onest; margin: 0 0 4px; } .col > p { margin: 0 0 14px; max-width: 390px; color: var(--pgMut); font-size: 14px; }
+.ctl { width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.pbtn { font: 600 14px Onest; padding: 9px 14px; border-radius: 10px; border: 0; background: none; color: var(--pgInk); box-shadow: inset 0 0 0 1.5px var(--pgInk); cursor: pointer; }
+.bare .ctl, .bare .col > h2, .bare .col > p { display: none; } .bare .stage { padding: 0; }
+
+.a-tg { color: #CDB9AE; background: #120C09; }
+.a-dock { background: #120C09; }
+.a-body { overflow: hidden; background: #1C0D08; }
+.inside { position: absolute; inset: 0; overflow: hidden; background: #2A120B; transition: transform 1.1s var(--ease), filter 1.1s; }
+.shut .inside { transform: scale(.94); filter: brightness(.25); }
+.inside::after { content: ""; position: absolute; inset: 0; z-index: 8; pointer-events: none; background: radial-gradient(130% 85% at 55% 50%, transparent 55%, rgba(0,0,0,.45)); }
+
+/* комната: слои из room.json; размеры и сдвиг вверх — из room.json (screen) */
+.room { position: absolute; left: 0; z-index: 2; transform-origin: 50% 50%; transition: transform .75s cubic-bezier(.6,0,.4,1), filter .75s; cursor: default; }
+.room .scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; filter: brightness(.9); }
+.room .ov { position: absolute; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .3s, filter .45s; }
+.room .ov.on, .room .ov.peek { opacity: 1; }
+/* выбор вещи: комната темнеет (холст с мягкой дырой по форме вещи), вещь светится */
+.room .dim { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .45s; }
+.room.sel .dim { opacity: 1; }
+.room .ov.on { z-index: 4; filter: drop-shadow(0 0 10px rgba(255,180,80,.7)) brightness(1.1); }
+.room .ov.peek { filter: drop-shadow(0 0 9px rgba(255,190,90,.8)) brightness(1.15); }
+.room .kb { position: absolute; z-index: 4; padding: 0; border: 0; background: none; pointer-events: none; }
+.room .kb:focus-visible { outline: 2px solid rgba(255,200,120,.8); outline-offset: 2px; border-radius: 8px; }
+.room .glow { position: absolute; z-index: 2; translate: -50% -50%; pointer-events: none; background: radial-gradient(closest-side, rgba(255,170,70,.22), transparent); mix-blend-mode: screen; animation: stove 4s ease-in-out infinite; }
+@keyframes stove { 0%,100% { opacity: .75; } 40% { opacity: 1; } 55% { opacity: .85; } }
+.slotbox { position: absolute; z-index: 5; pointer-events: none; border: 1.5px dashed rgba(255,230,180,.85); border-radius: 6px; color: #FFE9C2; font: 600 10px var(--f-ui); text-shadow: 0 1px 2px #000; padding: 2px 4px; box-sizing: border-box; }
+
+/* подпись выбранной вещи — рукописная, рядом с ней */
+.name { position: absolute; z-index: 9; pointer-events: none; color: #FFE9C2; text-shadow: 0 1px 3px #000, 0 0 10px rgba(0,0,0,.8); opacity: 0; translate: 0 6px; transition: opacity .35s, translate .45s var(--ease); white-space: nowrap; }
+.name.on { opacity: 1; translate: 0 0; }
+.name b { display: block; font: 700 27px/1 var(--f-mark); }
+.name span { display: block; font: 400 15px/1.2 var(--f-voice); color: #EBD7B4; }
+.name small { display: block; margin-top: 3px; font: 600 11.5px var(--f-ui); color: rgba(255,233,194,.7); }
+.room.dive { filter: brightness(.15) blur(2px); }
+.veil { position: absolute; inset: 0; z-index: 20; background: #0B0503; opacity: 0; pointer-events: none; transition: opacity .5s .35s; display: grid; place-items: center; color: #F3EAD6; font: 700 30px var(--f-mark); }
+.veil.on { opacity: 1; pointer-events: auto; }
+
+/* кольцо на сургуче свитка Тихона (координаты — seal в room.json, от угла слоя Тихона) */
+.seal { position: absolute; z-index: 4; pointer-events: none; width: 32px; height: 32px; translate: -50% -50%; border-radius: 50%; animation: ping 2.6s infinite; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(255,190,90,.6); } 70%,100% { box-shadow: 0 0 0 16px rgba(255,190,90,0); } }
+
+/* огни (пока — мерцающий свет поверх; потом Rive) и пар над чашкой */
+.fl { position: absolute; z-index: 6; pointer-events: none; border-radius: 50%; translate: -50% -50%; mix-blend-mode: screen;
+  background: radial-gradient(closest-side, rgba(255,214,140,.55), rgba(255,160,60,.18) 55%, transparent); animation: flick2 var(--d, 1.7s) infinite; }
+@keyframes flick2 { 0%,100% { opacity: .6; } 13% { opacity: .85; } 27% { opacity: .65; } 41% { opacity: .9; } 58% { opacity: .7; } 72% { opacity: .82; } 86% { opacity: .64; } }
+.steam { position: absolute; z-index: 6; pointer-events: none; width: 10px; height: 20px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,246,232,.85), rgba(255,240,220,.3) 60%, transparent); filter: blur(2px); opacity: 0; animation: steam 4.2s ease-out infinite; }
+@keyframes steam { 0% { opacity: 0; transform: translate(0,0) scale(.5); } 25% { opacity: .8; } 100% { opacity: 0; transform: translate(var(--dx, 6px), -46px) scale(1.6, 2.2); } }
+
+/* факт дня — цельная картинка Codex (img/h3/factplate.png), текст поверх */
+.fact { cursor: pointer; position: absolute; z-index: 5; left: 14px; right: 14px; top: 24px; height: 112px; box-sizing: border-box; padding: 32px 22px 0; color: #1F1A16;
+  background: url(img/h3/factplate.png) 0 0 / 100% 100% no-repeat; filter: drop-shadow(0 8px 8px rgba(0,0,0,.65)); }
+.fact .m { display: block; margin-bottom: 1px; font: 700 14px var(--plate); color: #8A1E14; }
+.fact p { margin: 0; font: 400 14px/1.28 var(--plate); color: #1F1A16; }
+
+/* число стрика «напечатано» на верхнем листке: блок 100×64 натянут на четыре угла листка (ink в room.json) */
+.sheet-ink { position: absolute; z-index: 4; left: 0; top: 0; width: 100px; height: 64px; transform-origin: 0 0; pointer-events: none; mix-blend-mode: multiply;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; color: rgba(45,30,20,.82); font: 400 12px/1 var(--plate); filter: blur(.15px); }
+.sheet-ink { gap: 1px; flex-direction: row; } .sheet-ink img { display: block; width: auto; }
+
+/* свиток вызова дня — вылетает из рук Тихона и раскатывается (свиток А) */
+.scrim { position: absolute; inset: 0; z-index: 24; background: rgba(8,3,1,.7); opacity: 0; pointer-events: none; transition: opacity .35s; }
+.scrim.on { opacity: 1; pointer-events: auto; }
+.scroll { position: absolute; z-index: 25; left: 45px; width: 300px; top: 70px; transform-origin: 85% 75%; opacity: 0; pointer-events: none; transform: translate(40px, 220px) scale(.2) rotate(-10deg); transition: transform .5s var(--ease), opacity .2s; filter: drop-shadow(0 18px 18px rgba(0,0,0,.75)); }
+.scroll.on { opacity: 1; pointer-events: auto; transform: none; }
+.scroll .pg { position: relative; clip-path: inset(0 0 84% 0); transition: clip-path .65s .3s cubic-bezier(.3,.7,.2,1); }
+.scroll.on .pg { clip-path: inset(0 0 0 0); }
+.scroll .pg > img { display: block; width: 100%; }
+.scroll .in { position: absolute; left: 40px; right: 40px; top: 96px; text-align: center; color: #1F1A16; }
+.scroll .m { font: italic 400 13px var(--plate); color: rgba(31,26,22,.66); }
+.scroll .h { font: 700 25px/1.08 var(--plate); margin: 6px 0 10px; color: #1F1A16; }
+.scroll p { margin: 0 0 6px; font: 400 14.5px/1.32 var(--plate); }
+.scroll .who { font: italic 400 13px var(--plate); color: rgba(31,26,22,.66); margin-bottom: 18px; }
+.scroll .go { display: block; width: 100%; padding: 11px 0 9px; border: 0; border-radius: 10px; cursor: pointer; background: #7A1A12; color: #F7DDB2; font: 700 19px/1 var(--plate); letter-spacing: .03em; box-shadow: inset 0 -3px 0 rgba(0,0,0,.3); }
+.scroll .later { display: block; margin: 8px auto 0; border: 0; background: none; cursor: pointer; font: italic 400 14px var(--plate); color: rgba(31,26,22,.7); }
+
+/* дверцы — утверждённые (img/h2/doors_v4.jpg) */
+.door { position: absolute; inset: 0; z-index: 30; perspective: 1100px; cursor: pointer; }
+/* картинка дверец 2:3 — держим её пропорцию (раньше тянулась на весь экран и искажалась); вокруг — темнота, при открытии уходит */
+.door .dframe { position: absolute; left: 0; right: 0; top: 50%; aspect-ratio: 2 / 3; translate: 0 -50%; box-shadow: 0 0 0 100vmax #0E0704; transition: box-shadow .9s .15s; }
+.door.open .dframe { box-shadow: 0 0 0 100vmax rgba(14,7,4,0); }
+.door .dl { position: absolute; top: 0; bottom: 0; width: 50%; background: url(img/h2/doors_v4.jpg) 0 0 / 200% 100%; transition: transform 1.05s cubic-bezier(.32,.8,.24,1), filter 1.05s; filter: brightness(.82); }
+.door .dl.l { left: 0; transform-origin: left center; } .door .dl.r { right: 0; transform-origin: right center; background-position: 100% 0; }
+.door .plate { position: absolute; left: 55%; top: 22.3%; translate: -50% 0; white-space: nowrap; font: 700 7px var(--f-book); letter-spacing: .1em; color: #2A1A08; text-shadow: 0 1px 0 rgba(255,230,170,.45); }
+.door .note { position: absolute; left: 33.5%; top: 22.8%; width: 32%; margin-top: -6px; font: 400 9px/1.22 "Bad Script", cursive; color: #2A2016; transform: rotate(-1deg); }
+.door .note .sig { display: block; text-align: right; padding-right: 6%; }
+.door .gap { position: absolute; left: 50%; top: 2%; bottom: 2%; width: 4px; translate: -50% 0; background: linear-gradient(transparent, rgba(255,190,90,.7) 25%, rgba(255,190,90,.7) 75%, transparent); box-shadow: 0 0 16px 4px rgba(255,170,70,.35); animation: flick 3s infinite; pointer-events: none; }
+@keyframes flick { 0%,100% { opacity: 1; } 47% { opacity: .65; } 52% { opacity: .95; } 70% { opacity: .78; } }
+.door .knock { position: absolute; left: 0; right: 0; bottom: 26px; text-align: center; font: 600 14px var(--f-ui); color: #F0DCC4; text-shadow: 0 1px 3px rgba(0,0,0,.9); }
+.door.open .dl.l { transform: rotateY(-100deg); filter: brightness(.4); }
+.door.open .dl.r { transform: rotateY(100deg); filter: brightness(.4); }
+.door.open .gap, .door.open .knock { opacity: 0; animation: none; transition: opacity .15s; }
+.door.gone { display: none; }
+@media (prefers-reduced-motion: reduce) { .door .dl, .inside, .room, .scroll, .scroll .pg { transition-duration: 1ms !important; } .door .gap, .room .glow, .seal, .fl, .steam { animation: none !important; } }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0E0704; }
+.bare .a-phone { position: fixed; left: 50%; top: 50%; width: 390px; max-width: none; height: 844px; border-radius: 0; box-shadow: none; transform-origin: 50% 50%; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="ctl"><button class="pbtn" id="again">Закрыть дверцы</button></div>
+  <div class="col">
+    <h2>Главная: каморка из слоёв</h2>
+    <p>Та же картина, собранная из слоёв по room.json. Тап по вещи — она светится, второй тап — открыть раздел. Тап по Тихону — свиток вызова дня.</p>
+    <div class="a-phone shut" id="ph">
+      <div class="a-tg"><i style="font-style:normal">✕</i><span>Антресоль</span><i style="font-style:normal">⋯</i></div>
+      <div class="a-body">
+        <div class="inside">
+          <div class="room" id="room">
+            <canvas class="scene" data-scene></canvas>
+            <canvas class="dim" data-dim></canvas>
+          </div>
+
+          <div class="fact" data-fact role="button" tabindex="0" aria-label="Факт дня; нажми — расписание этапа"><span class="m">26 ноября</span><p>У осьминога три сердца, а кровь голубая: в ней медь вместо железа.</p></div>
+          <div class="name" data-name></div>
+
+          <div class="scrim" data-scrim></div>
+          <div class="scroll" data-scroll><div class="pg"><img src="img/h3/scroll_a.png" alt="">
+            <div class="in"><div class="m">Вызов дня · 26 ноября</div><div class="h">5 вопросов по 15 секунд</div>
+            <p>Один раз в день, без подсказок. Очки — в рейтинг этапа.</p><div class="who">Глеб и Степан уже прошли</div>
+            <button class="go" data-go>Начать</button><button class="later" data-later>потом</button></div></div></div>
+          <div class="veil" data-veil></div>
+        </div>
+        <div class="door" data-door role="button" tabindex="0" aria-label="Открыть антресоль">
+          <div class="dframe">
+            <div class="dl l"><span class="plate">АНТРЕСОЛЬ</span></div>
+            <div class="dl r"><span class="note">Вызов дня внутри.<br>Не шуми.<br><span class="sig">Тихон</span></span></div>
+            <span class="gap"></span>
+          </div><span class="knock">Нажми — откроется</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="home6.js"></script>
+</body>
+</html>

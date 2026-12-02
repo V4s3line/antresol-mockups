@@ -1,0 +1,346 @@
+{
+ "canvas": {
+  "w": 887,
+  "h": 1774
+ },
+ "screen": {
+  "width": 399,
+  "left": -4.5,
+  "top": 0
+ },
+ "layers": [
+  {
+   "id": "bg",
+   "src": "layers/bg.png",
+   "kind": "bg",
+   "x": 0,
+   "y": 0,
+   "w": 887,
+   "h": 1774
+  },
+  {
+   "id": "hook",
+   "src": "layers/hook.png",
+   "tap": "alpha",
+   "kind": "decor",
+   "note": "свободное место: пустой крючок на стене (slot_hook)",
+   "x": 197,
+   "y": 642,
+   "w": 63,
+   "h": 63
+  },
+  {
+   "id": "case.shadow",
+   "src": "layers/case.shadow.png",
+   "kind": "shadow",
+   "of": "case",
+   "x": 134,
+   "y": 1006,
+   "w": 456,
+   "h": 296
+  },
+  {
+   "id": "case",
+   "src": "layers/case.png",
+   "tap": "alpha",
+   "kind": "item",
+   "name": "Экспедиция",
+   "sub": "глава 2, фонарей 2 из 3",
+   "at": "below",
+   "section": "expedition",
+   "x": 175,
+   "y": 1050,
+   "w": 378,
+   "h": 234
+  },
+  {
+   "id": "books",
+   "src": "layers/books.png",
+   "tap": "alpha",
+   "kind": "item",
+   "name": "Курс",
+   "sub": "урок 3 из 12",
+   "at": "above",
+   "section": "course",
+   "fx": [
+    {
+     "type": "steam",
+     "x": 124,
+     "y": -16
+    },
+    {
+     "type": "steam",
+     "x": 135,
+     "y": -11,
+     "dx": -7,
+     "delay": 1.4
+    },
+    {
+     "type": "steam",
+     "x": 145,
+     "y": -20,
+     "dx": 8,
+     "delay": 2.8
+    }
+   ],
+   "x": 167,
+   "y": 780,
+   "w": 187,
+   "h": 285
+  },
+  {
+   "id": "candle",
+   "src": "layers/candle.png",
+   "tap": "alpha",
+   "kind": "decor",
+   "note": "свеча — потом огонь в Rive",
+   "x": 187,
+   "y": 739,
+   "w": 83,
+   "h": 102
+  },
+  {
+   "id": "globe.shadow",
+   "src": "layers/globe.shadow.png",
+   "kind": "shadow",
+   "of": "globe",
+   "x": 333,
+   "y": 764,
+   "w": 206,
+   "h": 303
+  },
+  {
+   "id": "globe",
+   "src": "layers/globe.png",
+   "tap": "alpha",
+   "kind": "item",
+   "name": "Темы",
+   "sub": "выбери тему — и вперёд",
+   "at": "above",
+   "section": "topics",
+   "x": 333,
+   "y": 784,
+   "w": 185,
+   "h": 285
+  },
+  {
+   "id": "tikhon.shadow",
+   "src": "layers/tikhon.shadow.png",
+   "kind": "shadow",
+   "of": "tikhon",
+   "x": 504,
+   "y": 683,
+   "w": 334,
+   "h": 498
+  },
+  {
+   "id": "tikhon",
+   "src": "layers/tikhon.png",
+   "tap": "alpha",
+   "kind": "tikhon",
+   "action": "scroll",
+   "seal": [
+    190,
+    254
+   ],
+   "note": "Тихон; потом — риг Rive, под ним пустое кресло",
+   "x": 540,
+   "y": 685,
+   "w": 272,
+   "h": 470
+  },
+  {
+   "id": "cup.shadow",
+   "src": "layers/cup.shadow.png",
+   "kind": "shadow",
+   "of": "cup",
+   "x": 510,
+   "y": 417,
+   "w": 239,
+   "h": 191
+  },
+  {
+   "id": "cup",
+   "src": "layers/cup.png",
+   "tap": "alpha",
+   "kind": "item",
+   "name": "Рейтинг",
+   "sub": "ты 7-й в этапе",
+   "at": "left",
+   "section": "rating",
+   "x": 532,
+   "y": 439,
+   "w": 193,
+   "h": 169
+  },
+  {
+   "id": "tin.shadow",
+   "src": "layers/tin.shadow.png",
+   "kind": "shadow",
+   "of": "tin",
+   "x": 662,
+   "y": 467,
+   "w": 202,
+   "h": 141
+  },
+  {
+   "id": "tin",
+   "src": "layers/tin.png",
+   "tap": "alpha",
+   "kind": "item",
+   "name": "Находки",
+   "sub": "34 в жестянке",
+   "at": "below",
+   "section": "finds",
+   "x": 687,
+   "y": 477,
+   "w": 173,
+   "h": 131
+  },
+  {
+   "id": "sheets.shadow",
+   "src": "layers/sheets.shadow.png",
+   "kind": "shadow",
+   "of": "sheets",
+   "x": 45,
+   "y": 1451,
+   "w": 189,
+   "h": 157
+  },
+  {
+   "id": "sheets",
+   "src": "layers/sheets.png",
+   "tap": "alpha",
+   "kind": "streak",
+   "ink": [
+    [
+     19,
+     29
+    ],
+    [
+     114,
+     21
+    ],
+    [
+     164,
+     74
+    ],
+    [
+     59,
+     106
+    ]
+   ],
+   "ink_center": [
+    89,
+    59
+   ],
+   "x": 51,
+   "y": 1471,
+   "w": 174,
+   "h": 134
+  },
+  {
+   "id": "cards.shadow",
+   "src": "layers/cards.shadow.png",
+   "kind": "shadow",
+   "of": "cards",
+   "x": 402,
+   "y": 1430,
+   "w": 447,
+   "h": 225
+  },
+  {
+   "id": "cards",
+   "src": "layers/cards.png",
+   "tap": "alpha",
+   "kind": "item",
+   "name": "Участники",
+   "sub": "твоя карточка и все игроки",
+   "at": "above",
+   "section": "profile",
+   "x": 421,
+   "y": 1453,
+   "w": 412,
+   "h": 182
+  },
+  {
+   "id": "basket.shadow",
+   "src": "layers/basket.shadow.png",
+   "kind": "shadow",
+   "of": "basket",
+   "x": 580,
+   "y": 1246,
+   "w": 183,
+   "h": 169,
+   "hidden": true
+  },
+  {
+   "id": "basket",
+   "src": "layers/basket.png",
+   "tap": "alpha",
+   "kind": "item",
+   "name": "Новый раздел",
+   "sub": "пример новой вещи",
+   "at": "above",
+   "section": "demo",
+   "hidden": true,
+   "slot": "slot_rug",
+   "x": 601,
+   "y": 1258,
+   "w": 154,
+   "h": 139
+  },
+  {
+   "id": "light",
+   "src": "layers/light.png",
+   "kind": "light",
+   "x": 0,
+   "y": 0,
+   "w": 887,
+   "h": 1774
+  }
+ ],
+ "slots": [
+  {
+   "id": "slot_hook",
+   "x": 200,
+   "y": 640,
+   "w": 90,
+   "h": 100,
+   "note": "крючок на стене над свечой: маленькая вещь, до ~40×45 px на экране"
+  },
+  {
+   "id": "slot_rug",
+   "x": 595,
+   "y": 1250,
+   "w": 170,
+   "h": 160,
+   "note": "на ковре перед креслом: вещь до ~75×70 px на экране"
+  }
+ ],
+ "fx": [
+  {
+   "type": "glow",
+   "x": 596,
+   "y": 660,
+   "w": 660,
+   "h": 614
+  },
+  {
+   "type": "flicker",
+   "x": 830,
+   "y": 880,
+   "w": 91,
+   "h": 105,
+   "d": 2.1
+  },
+  {
+   "type": "flicker",
+   "x": 489,
+   "y": 800,
+   "w": 136,
+   "h": 109,
+   "d": 2.7
+  }
+ ]
+}
