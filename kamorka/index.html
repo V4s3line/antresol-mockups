@@ -90,15 +90,14 @@ html, body { margin: 0; background: var(--pg); color: var(--pgInk); font: 400 15
 .scroll .go { display: block; width: 100%; padding: 11px 0 9px; border: 0; border-radius: 10px; cursor: pointer; background: #7A1A12; color: #F7DDB2; font: 700 19px/1 var(--plate); letter-spacing: .03em; box-shadow: inset 0 -3px 0 rgba(0,0,0,.3); }
 .scroll .later { display: block; margin: 8px auto 0; border: 0; background: none; cursor: pointer; font: italic 400 14px var(--plate); color: rgba(31,26,22,.7); }
 
-/* дверцы — утверждённые (img/h2/doors_v4.jpg) */
+/* дверцы — doors_v8 (02.12): та же утверждённая картинка, перерисованная Codex под экран 1:2 (была 2:3 и искажалась) */
 .door { position: absolute; inset: 0; z-index: 30; perspective: 1100px; cursor: pointer; }
 /* картинка дверец 2:3 — держим её пропорцию (раньше тянулась на весь экран и искажалась); вокруг — темнота, при открытии уходит */
-.door .dframe { position: absolute; left: 0; right: 0; top: 50%; aspect-ratio: 2 / 3; translate: 0 -50%; box-shadow: 0 0 0 100vmax #0E0704; transition: box-shadow .9s .15s; }
-.door.open .dframe { box-shadow: 0 0 0 100vmax rgba(14,7,4,0); }
-.door .dl { position: absolute; top: 0; bottom: 0; width: 50%; background: url(img/h2/doors_v4.jpg) 0 0 / 200% 100%; transition: transform 1.05s cubic-bezier(.32,.8,.24,1), filter 1.05s; filter: brightness(.82); }
+.door .dframe { position: absolute; inset: 0; }
+.door .dl { position: absolute; top: 0; bottom: 0; width: 50%; background: url(img/h2/doors_v8.jpg) 0 0 / 200% 100%; transition: transform 1.05s cubic-bezier(.32,.8,.24,1), filter 1.05s; filter: brightness(.82); }
 .door .dl.l { left: 0; transform-origin: left center; } .door .dl.r { right: 0; transform-origin: right center; background-position: 100% 0; }
-.door .plate { position: absolute; left: 55%; top: 22.3%; translate: -50% 0; white-space: nowrap; font: 700 7px var(--f-book); letter-spacing: .1em; color: #2A1A08; text-shadow: 0 1px 0 rgba(255,230,170,.45); }
-.door .note { position: absolute; left: 33.5%; top: 22.8%; width: 32%; margin-top: -6px; font: 400 9px/1.22 "Bad Script", cursive; color: #2A2016; transform: rotate(-1deg); }
+.door .plate { position: absolute; left: 55%; top: 20.6%; translate: -50% 0; white-space: nowrap; font: 700 9px var(--f-book); letter-spacing: .16em; color: #2A1A08; text-shadow: 0 1px 0 rgba(255,230,170,.45); }
+.door .note { position: absolute; left: 31%; top: 22.6%; width: 33%; margin-top: 0; font: 400 10px/1.25 "Bad Script", cursive; color: #2A2016; transform: rotate(-1deg); }
 .door .note .sig { display: block; text-align: right; padding-right: 6%; }
 .door .gap { position: absolute; left: 50%; top: 2%; bottom: 2%; width: 4px; translate: -50% 0; background: linear-gradient(transparent, rgba(255,190,90,.7) 25%, rgba(255,190,90,.7) 75%, transparent); box-shadow: 0 0 16px 4px rgba(255,170,70,.35); animation: flick 3s infinite; pointer-events: none; }
 @keyframes flick { 0%,100% { opacity: 1; } 47% { opacity: .65; } 52% { opacity: .95; } 70% { opacity: .78; } }
